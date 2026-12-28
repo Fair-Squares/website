@@ -55,6 +55,7 @@ https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?
 
 ### Assets
 
+- `public/googleee41d356aa14e94a.html` proves to Google Search Console that we own the site. Do not remove or edit it.
 - `public/images/illustrations/` — the hand-drawn brand illustration set (canonical names used by components).
 - `public/images/logo-charcoal.png` (light backgrounds) and `logo-light.png` (dark backgrounds) are the current lockups.
 - App icons in `public/` (android-chrome, apple-touch, favicons) are generated from the hexagon mark cropped out of `logo-charcoal.png`; `src/app/favicon.ico` is the multi-size ICO.
