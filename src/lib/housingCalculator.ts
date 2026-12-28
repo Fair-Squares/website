@@ -24,10 +24,8 @@ export function calculateHousingScenario(input: HousingScenarioInput) {
   const annualGrossRent = homes * monthlyRent * 12
   const monthlySavingPerHome = comparisonMonthlyRent - monthlyRent
   const rentReductionPct = (monthlySavingPerHome / comparisonMonthlyRent) * 100
-  const meetsAffordabilityTarget = BigInt(monthlyRent) * BigInt(100) <= BigInt(comparisonMonthlyRent) * BigInt(80)
   return {
     homes, deployedCapital, unusedCapital, annualRentTarget, monthlyRent,
     annualGrossRent, monthlySavingPerHome, rentReductionPct,
-    meetsAffordabilityTarget,
   }
 }

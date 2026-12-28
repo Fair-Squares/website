@@ -14,15 +14,11 @@ test('rent follows acquisition cost and idle capital earns no rent', () => {
   assert.equal(r.annualGrossRent, 24_732)
   assert.equal(r.monthlySavingPerHome, 313)
 })
-test('an unaffordable comparison is flagged rather than forcing a 20% discount', () => {
+test('rent above the comparison is reported, not hidden', () => {
   const r = scenario({ comparisonMonthlyRent: 600 })
   assert.equal(r.monthlyRent, 687)
   assert.equal(r.monthlySavingPerHome, -87)
-  assert.equal(r.meetsAffordabilityTarget, false)
-})
-test('affordability uses the exact threshold, not a rounded display percentage', () => {
-  assert.equal(scenario({ acquisitionCost: 320_000, comparisonMonthlyRent: 1000 }).meetsAffordabilityTarget, true)
-  assert.equal(scenario({ acquisitionCost: 320_400, comparisonMonthlyRent: 1000 }).meetsAffordabilityTarget, false)
+  assert.ok(r.rentReductionPct < 0)
 })
 test('insufficient capital funds no homes and earns no rent', () => {
   const r = scenario({ pooledFunding: 250_000 })

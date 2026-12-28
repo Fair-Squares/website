@@ -61,7 +61,7 @@ https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?
 ## Content rules
 
 - **The external docs site is discontinued.** Never link `docs.fair-squares.nl` or reintroduce a `/docs` page; the whitepaper (`/whitepaper`) is the canonical deep-dive. The page is styled JSX in `src/app/whitepaper/page.tsx`.
-- The canonical affordability claim is rents "at least 20% below market" and a capped ~3% social return — keep every surface consistent with those numbers.
-- **Technology-agnostic.** Present the model as not tied to any platform. Do not name the chain the prototype runs on in site copy.
+- Do not state a rent-reduction percentage: that number is not settled. The return is a capped target of around 3%, never a promise.
+- **Technology.** Be open about what decentralised, public and private technology can do, and what it cannot. Do not name the network the prototype runs on, and do not present the model as tied to one.
 - Copy voice: sentence case everywhere, inclusive "we"/direct "you", no crypto hype, no emoji. Signature phrasing: "people, not profit", "capped return", "community-owned".
 - Contact surfaces: `/find-us` (primary), plus `hello@fair-squares.nl` and LinkedIn. There is no Discord; do not link one. The demo and GitHub org links live in nav/footer.

@@ -106,21 +106,21 @@ function StepHeading({ number, title }: { number: number; title: string }) {
   )
 }
 
-const implementation = [
+const technology = [
   {
     Icon: Layers,
-    title: 'Not tied to one technology',
-    text: 'The model does not depend on a particular platform. Digital records track fund rules and decisions; they do not replace legal agreements, housing management or regulatory review.',
+    title: 'Shared, not held by us alone',
+    text: 'A decentralised network keeps one record across independent computers. Fund rules can be published as code and applied in the same way to every member.',
   },
   {
     Icon: ShieldCheck,
-    title: 'Verified digital identity',
-    text: 'Members verify their eligibility. Pilot partners must establish the checks required by local law.',
+    title: 'Public where the fund must answer',
+    text: 'Total deposits, reviewed proposals, vote totals and funding decisions can be open, so members and partners can check them without asking us.',
   },
   {
     Icon: Lock,
-    title: 'Privacy-centric by design',
-    text: 'The prototype explores private eligibility and financial records. Its server-managed test accounts are not a production privacy guarantee.',
+    title: 'Private where people are concerned',
+    text: 'Cryptographic proofs can show that a member is eligible, or that a vote counts once, without publishing their documents, deposit or choice.',
   },
 ]
 
@@ -276,9 +276,40 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
+      {/* Technology */}
+      <section id="technology" className="py-16 scroll-mt-24">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <h2 className="font-display font-extrabold text-[clamp(30px,3.6vw,44px)] leading-[1.18] tracking-[-.01em] text-ink">
+            What the technology can do
+          </h2>
+          <p className="text-lg leading-relaxed text-ink-600 max-w-[720px] mt-4">
+            We combine decentralised, public and private technology, so people can check
+            the fund without giving up their own privacy.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px] mt-8">
+            {technology.map(({ Icon, title, text }) => (
+              <div key={title} className="bg-white border border-ink-200 rounded-[22px] px-7 py-[30px] shadow-[0_8px_24px_rgba(35,30,35,0.05)]">
+                <div className="w-[52px] h-[52px] rounded-[14px] bg-mint flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-teal-700" strokeWidth={2} />
+                </div>
+                <h3 className="font-sans text-xl font-bold leading-[1.2] text-ink mt-5">{title}</h3>
+                <p className="text-[15px] leading-[1.6] text-ink-600 mt-2.5">{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-base leading-relaxed text-ink-700 max-w-[720px] mt-8">
+            It cannot inspect a building, sign a tenancy or replace housing managers and legal
+            checks. The prototype tests parts of this design with demo funds and test accounts, and
+            some links between one member’s actions are still visible. The model does not depend on
+            one network, and a pilot would need an independent privacy and security review.{' '}
+            <Link href="/whitepaper#technology" className="font-semibold text-teal-700 underline underline-offset-4">Read more in the whitepaper</Link>
+          </p>
+        </div>
+      </section>
+
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-10">
         <details className="border border-ink-200 rounded-[22px] overflow-hidden">
-          <summary className="cursor-pointer p-6 text-lg font-bold text-ink">Technical design and project media</summary>
+          <summary className="cursor-pointer p-6 text-lg font-bold text-ink">Earlier concept diagram and introduction video</summary>
       {/* Flowchart */}
       <section className="py-20 bg-mint">
         <div className="max-w-[1000px] mx-auto px-5 sm:px-8 text-center">
@@ -291,32 +322,6 @@ export default function HowItWorksPage() {
             arrangements. Fund shares are not legal title to a home.
           </p>
           <FlowchartLightbox />
-        </div>
-      </section>
-
-      {/* Implementation */}
-      <section className="py-24">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-[600px] mx-auto mb-12">
-            <div className="text-[13px] font-bold uppercase tracking-[.14em] text-teal-700">Technical design</div>
-            <h2 className="font-display font-extrabold text-[clamp(26px,3vw,40px)] leading-[1.1] tracking-[-.01em] text-ink mt-4">
-              How we&apos;re building it
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[22px]">
-            {implementation.map(({ Icon, title, text }) => (
-              <div
-                key={title}
-                className="bg-white border border-ink-200 rounded-[22px] px-7 py-[30px] shadow-[0_8px_24px_rgba(35,30,35,0.05)]"
-              >
-                <div className="w-[52px] h-[52px] rounded-[14px] bg-mint flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-teal-700" strokeWidth={2} />
-                </div>
-                <h3 className="font-sans text-xl font-bold leading-[1.2] text-ink mt-5">{title}</h3>
-                <p className="text-[15px] leading-[1.6] text-ink-600 mt-2.5">{text}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

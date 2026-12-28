@@ -24,6 +24,7 @@ const tocItems = [
   ['land', 'Land, ownership and secure tenancies'],
   ['how', 'From a proposal to a managed home'],
   ['governance', 'Decisions and accountability'],
+  ['technology', 'What shared technology can add'],
   ['privacy', 'Privacy and verifiable records'],
   ['risks', 'Risks and member exits'],
   ['impact', 'Measuring the pilot'],
@@ -70,7 +71,7 @@ export default function WhitepaperPage() {
         <article className="bg-white border border-ink-200 rounded-[22px] px-6 py-10 sm:px-14 sm:py-[52px] shadow-[0_10px_30px_rgba(35,30,35,0.05)] min-w-0">
           <div className="bg-mint rounded-2xl px-6 py-6 mb-10">
             <p className="font-display font-bold text-[clamp(18px,1.9vw,24px)] leading-[1.4] text-ink">A safe home people can afford and rely on. Funding that serves that purpose, with clear limits on returns and clear responsibilities.</p>
-            <p className="text-[15px] leading-[1.6] text-ink-700 mt-3">The current prototype uses test accounts and demo funds. It demonstrates selected fund mechanics, not housing already delivered. The rent and return figures below are design targets, not guaranteed outcomes.</p>
+            <p className="text-[15px] leading-[1.6] text-ink-700 mt-3">The current prototype uses test accounts and demo funds. It demonstrates selected fund mechanics, not housing already delivered. The return figure below is a design target, not a guaranteed outcome.</p>
           </div>
 
           <h2 id="problem" className={`${h2Class} !mt-0 !pt-0 !border-t-0`}>The housing problem</h2>
@@ -83,12 +84,12 @@ export default function WhitepaperPage() {
           <h2 id="intro" className={h2Class}>What Fair Squares is</h2>
           <Paragraph>Fair Squares is developing a community-funded housing model. Eligible members pool capital, review housing proposals and participate in funding decisions. The aim is to support affordable homes while limiting the rental return expected by capital providers.</Paragraph>
           <Paragraph>Members participate in a fund rather than buy a piece of legal title to a particular home. A housing provider would manage homes and tenancies. Residents’ rights must come from enforceable housing agreements, not depend on buying investment shares.</Paragraph>
-          <Paragraph>The prototype demonstrates deposits, fund records, reviewed proposals, member votes and rental-income mechanics. The model is not tied to a particular technology, and the platform for a pilot is still an open choice. The software is one part of the model; legal ownership, property management and resident protections require separate arrangements.</Paragraph>
+          <Paragraph>The prototype demonstrates deposits, fund records, reviewed proposals, member votes and rental-income mechanics. It is built with decentralised technology, but the model does not depend on one network, and the choice for a pilot is still open. The software is one part of the model; legal ownership, property management and resident protections require separate arrangements.</Paragraph>
 
           <h2 id="vision" className={h2Class}>The commitments behind the model</h2>
           <Paragraph>We want to connect the fund’s financial terms to a housing purpose. A pilot should put these commitments into agreements and measure whether they hold:</Paragraph>
           <Points items={[
-            ['Affordability', 'Aim for rents at least 20% below a credible local market comparison, then check total housing costs against household incomes'],
+            ['Affordability', 'Set rents with local partners, compare them with similar homes nearby, and check total housing costs against household incomes'],
             ['Limited return', 'Use an annual rental-return target of around 3%, without promising a guaranteed or net investor yield'],
             ['Secure homes', 'Agree tenancy terms, repair responsibilities and rent-review rules before residents move in'],
             ['Shared responsibility', 'Give fund members a defined role in funding decisions and establish a separate, meaningful role for residents'],
@@ -99,7 +100,7 @@ export default function WhitepaperPage() {
           <h2 id="affordability" className={h2Class}>Affordability for households</h2>
           <Paragraph>A discount to market rent and affordability for a household answer different questions. A home can be below market and still cost more than a resident can pay. A pilot needs both a defensible local rent comparison and a household-budget assessment.</Paragraph>
           <Paragraph>Compare like-for-like homes by location, size, condition and tenancy terms. Record the date and source of the comparison, and distinguish advertised rents from agreed rents. Include service charges and expected energy costs when assessing a resident’s budget. Do not treat the statistical overburden threshold as a recommended rent or a promise of comfort below that threshold.</Paragraph>
-          <Paragraph>The prototype’s expected rent is linked to acquisition value. At the illustrative 3% annual parameter, a €275,000 home produces €687 monthly rent after whole-euro flooring. Against an assumed €1,000 monthly comparison, that is 31.3% lower. Against €600, it is higher and fails the 20% reduction goal. These are arithmetic examples, not observed city rents.</Paragraph>
+          <Paragraph>The prototype’s expected rent is linked to acquisition value. At the illustrative 3% annual parameter, a €275,000 home produces €687 monthly rent after whole-euro flooring. Against an assumed €1,000 monthly comparison, that is 31.3% lower. Against €600, it is higher, so this funding would not lower the rent. These are arithmetic examples, not observed city rents.</Paragraph>
           <Paragraph>If a home fails the affordability check, the model needs a different purchase price, funding arrangement or property. It cannot force a favourable result by changing the comparison. If household support is necessary, eligibility and continuing availability must be verified rather than assumed.</Paragraph>
 
           <h2 id="finance" className={h2Class}>Funding homes and paying for upkeep</h2>
@@ -136,6 +137,17 @@ export default function WhitepaperPage() {
           <Paragraph>A funding vote and a resident’s say in their home are not interchangeable. The prototype checks eligibility for member votes and supports council review. A pilot must define who appoints reviewers, manages conflicts of interest and holds decision-makers accountable.</Paragraph>
           <Paragraph>Residents should help define housing standards and the decisions that affect their lives. Their tenancy rights must not depend on having capital to invest. The pilot needs clear routes for resident representation, complaints and escalation, alongside the fund’s member rules.</Paragraph>
           <Paragraph>Publish the proposal’s assumptions, review criteria, approved funding terms and aggregate outcomes without exposing residents’ personal information. Define who can change parameters, pause operations or respond to an emergency. Participation rewards are separate from rental income and cannot stand in for evidence of housing benefit.</Paragraph>
+
+          <h2 id="technology" className={h2Class}>What shared technology can add</h2>
+          <Paragraph>A fund usually keeps its own books and asks members to trust them. A decentralised network keeps one shared record across independent computers. The fund’s rules can be published as code that applies in the same way to every member, and changes to the record can be seen by others, not only by the organisation running the fund.</Paragraph>
+          <Paragraph>Public and private technology do different jobs, and the fund needs both:</Paragraph>
+          <Points items={[
+            ['Public records for the fund', 'Total deposits, reviewed proposals, funding decisions and vote totals can be open for anyone to check'],
+            ['Private records for people', 'A cryptographic proof can show that a member is eligible, or that a ballot is counted only once, without publishing who they are or how they voted'],
+            ['Shared control', 'Records kept by several independent parties can remain available and checkable if one of them, including Fair Squares, stops operating'],
+          ]} />
+          <Paragraph>The prototype includes working code for parts of this: deposits that do not publish who made them, private ballots with public totals, and proposals that can be followed from review to funding. It uses demo funds, and it is a starting point rather than a finished system. The network for a pilot should be chosen on privacy, reliability, cost, energy use and legal requirements.</Paragraph>
+          <Paragraph>Technology cannot inspect a roof, sign a tenancy or decide what is fair. It can record a wrong figure as faithfully as a right one. People remain responsible for checking what goes in, correcting errors and answering to residents and members, and a pilot must define who can change the rules or pause the system.</Paragraph>
 
           <h2 id="privacy" className={h2Class}>Privacy and verifiable records</h2>
           <Paragraph>Members and residents should not have to make personal finances public to participate. The design explores proving eligibility and selected fund actions without publishing every underlying record. Verification should answer a defined question, not collect information because the technology allows it.</Paragraph>
@@ -174,7 +186,7 @@ export default function WhitepaperPage() {
           <Paragraph>Fair Squares proposes shared funding with limited rental returns as one way to support that goal. A local pilot must show whether the financial terms, legal protections and day-to-day management work together. The software is ready to be examined; the housing outcome still needs to be demonstrated.</Paragraph>
 
           <h2 id="sources" className={h2Class}>Sources and reading scope</h2>
-          <Paragraph>The references below support the specific policy points cited in this paper. They do not endorse Fair Squares or verify its rent and return targets. The wider reading record is maintained with the website source.</Paragraph>
+          <Paragraph>The references below support the specific policy points cited in this paper. They do not endorse Fair Squares or verify its return target.</Paragraph>
           <ol className="list-decimal pl-6 space-y-4 text-[15px] leading-[1.65] text-ink-600">
             <li id="source-1" className="scroll-mt-24"><a className={linkClass} href="https://equalhouse.eu/media/Publications/Making_Housing_Affordable/D5.1_%2029.06.2026_Finance_Final.pdf" target="_blank" rel="noopener noreferrer">Affordable Housing Review, D5.1: Finance chapter</a>. Michelle Norris, Lucy O’Hara, Alice Earley and Mark Stephens, June 2026. Introduction, printed pp. 17–18; internal-finance discussion, pp. 62–63; conclusions, pp. 70–72. Supports the distinction between capital and operating finance, the affordability limits of cost recovery and the role of context.</li>
             <li id="source-2" className="scroll-mt-24"><a className={linkClass} href="https://equalhouse.eu/media/Publications/Making_Housing_Affordable/D5.1_%2029.06.2026_Land_Final.pdf" target="_blank" rel="noopener noreferrer">Affordable Housing Review, D5.1: Land chapter</a>, June 2026. Operational context and conclusions, printed pp. 115–116. Supports assessing land tools within local ownership, policy and housing conditions.</li>
