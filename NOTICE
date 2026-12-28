@@ -7,4 +7,7 @@ It does not cover the following, for which all rights are reserved:
 - the illustrations and other images in public/, including artwork by Magnus Weightman
 - the website and whitepaper text
 
-The Nexa typeface is a trademark of Fontfabric LLC. Its files are not part of this repository.
+The Nexa font files in src/fonts/ are not covered by the Apache License either.
+Nexa is copyright and a trademark of Fontfabric LLC, and is licensed to Fair
+Squares for this website. The files give you no right to use, copy or
+redistribute the typeface; get a licence from Fontfabric for that.

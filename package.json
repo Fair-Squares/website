@@ -3,22 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "npm run fonts",
     "dev": "next dev",
-    "prebuild": "npm run fonts",
     "build": "next build",
     "start": "next start",
-    "prelint": "npm run fonts",
     "lint": "eslint src next.config.ts",
     "analyze": "ANALYZE=true next build --webpack",
-    "pretype-check": "npm run fonts",
     "type-check": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "clean": "rm -rf .next out node_modules/.cache tsconfig.tsbuildinfo",
     "lighthouse": "npm run build && npx lighthouse http://localhost:3000 --output=html --output-path=./lighthouse-report.html",
     "security-audit": "npm audit --audit-level moderate",
-    "pre-deploy": "npm run type-check && npm run lint && npm run security-audit && npm run build",
-    "fonts": "node scripts/prepare-fonts.mjs"
+    "pre-deploy": "npm run type-check && npm run lint && npm run security-audit && npm run build"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.2",

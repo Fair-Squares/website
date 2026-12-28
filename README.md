@@ -49,15 +49,14 @@ The design system, architecture notes, content rules, and the Eurostat data-refr
 | Variable | Needed for |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Optional; defaults to the production URL |
-| `NEXA_FONTS_URL`, `NEXA_FONTS_TOKEN` | Production only: private storage that holds `NexaHeavy.woff2` and `NexaBlack.otf`, read with a bearer token |
 
 ## Fonts
 
-Headings use Nexa, a commercial font that is not included here. Without it, the site builds with DM Sans headings instead. If you have a licence, put the two files in `src/fonts/files/`, which git ignores.
+Headings use Nexa, a commercial typeface by Fontfabric that is licensed to Fair Squares. The files in `src/fonts/` are here only to build this website. If you reuse the code, replace them or get your own licence from Fontfabric.
 
 ## Licence
 
-The code is under the [Apache License 2.0](./LICENSE). The Fair Squares name and logo, the illustrations in `public/images/`, and the website text are not covered by it, and all rights are reserved. See [NOTICE](./NOTICE).
+The code is under the [Apache License 2.0](./LICENSE). The Fair Squares name and logo, the illustrations in `public/images/`, the Nexa font files, and the website text are not covered by it, and all rights are reserved. See [NOTICE](./NOTICE).
 
 ## Housing data
 

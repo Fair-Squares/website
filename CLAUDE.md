@@ -31,7 +31,7 @@ Verify changes with `lint` + `type-check` + `test` + `build`, then exercise the 
 The visual design follows the Fair Squares design system (teal `#39A6A3`, magenta `#BF1363`, anthracite ink `#231E23`, mint `#DEEEEA`, off-white `#F7F9F8`).
 
 - **Tokens** live in `src/app/globals.css` under `@theme` (Tailwind v4 CSS-first — there is no tailwind.config file). Color scales: `teal-*`, `magenta-*`, `ink-*`, plus `mint`, `off`, `paper`, `on-dark`.
-- **Fonts**: `src/lib/fonts.ts` loads the display face and DM Sans (Google, body) via `next/font`. Nexa is commercial and never committed: `scripts/prepare-fonts.mjs` downloads it when configured and otherwise falls back to DM Sans; exposed as `--font-nexa` / `--font-dm-sans` and consumed through the `font-display` / `font-sans` utilities. Headings use `font-display font-black|font-extrabold`; body is DM Sans by default.
+- **Fonts**: `src/lib/fonts.ts` loads Nexa (local files in `src/fonts/`, display face) and DM Sans (Google, body) via `next/font`. Nexa is commercial and excluded from the Apache licence (see `NOTICE`); exposed as `--font-nexa` / `--font-dm-sans` and consumed through the `font-display` / `font-sans` utilities. Headings use `font-display font-black|font-extrabold`; body is DM Sans by default.
 - **Icons**: `src/components/icons.tsx` — inline stroke SVGs (Lucide outlines) that inherit `currentColor`. Add new icons there; do not add an icon library dependency.
 - Components use Tailwind arbitrary values that mirror the design's exact pixel values (e.g. `max-w-[1120px]`, `rounded-[22px]`, `text-[15px]`). Match this style; the shared shell (`.fs-dots`, `.fs-range`) is defined in globals.css.
 

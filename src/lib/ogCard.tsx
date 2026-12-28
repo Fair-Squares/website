@@ -9,12 +9,8 @@ const publicFile = (path: string) => readFile(join(process.cwd(), 'public', path
 
 /** Share image used by every route's opengraph-image.tsx. */
 export async function renderOgCard(title: string) {
-  // Licensed font, absent from public checkouts; next/og then uses its default face.
-  const nexaBlack = await readFile(join(process.cwd(), 'src/fonts/files/NexaBlack.otf')).catch((error: NodeJS.ErrnoException) => {
-    if (error.code === 'ENOENT') return null
-    throw error
-  })
-  const [logo, illustration] = await Promise.all([
+  const [nexaBlack, logo, illustration] = await Promise.all([
+    readFile(join(process.cwd(), 'src/fonts/NexaBlack.otf')),
     publicFile('images/logo-charcoal.png'),
     publicFile('images/illustrations/housing-fund.png'),
   ])
@@ -35,6 +31,6 @@ export async function renderOgCard(title: string) {
         </div>
       </div>
     ),
-    { ...ogSize, fonts: nexaBlack ? [{ name: 'Nexa', data: nexaBlack, weight: 900, style: 'normal' }] : undefined },
+    { ...ogSize, fonts: [{ name: 'Nexa', data: nexaBlack, weight: 900, style: 'normal' }] },
   )
 }
