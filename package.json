@@ -1,0 +1,45 @@
+{
+  "name": "fs-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run fonts",
+    "dev": "next dev",
+    "prebuild": "npm run fonts",
+    "build": "next build",
+    "start": "next start",
+    "prelint": "npm run fonts",
+    "lint": "eslint src next.config.ts",
+    "analyze": "ANALYZE=true next build --webpack",
+    "pretype-check": "npm run fonts",
+    "type-check": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "clean": "rm -rf .next out node_modules/.cache tsconfig.tsbuildinfo",
+    "lighthouse": "npm run build && npx lighthouse http://localhost:3000 --output=html --output-path=./lighthouse-report.html",
+    "security-audit": "npm audit --audit-level moderate",
+    "pre-deploy": "npm run type-check && npm run lint && npm run security-audit && npm run build",
+    "fonts": "node scripts/prepare-fonts.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
+    "@vercel/analytics": "^2.0.1",
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "^16.2.10",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.10",
+    "postcss": "8.5.35",
+    "tailwindcss": "^4.3.2",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "postcss": "8.5.35"
+  }
+}

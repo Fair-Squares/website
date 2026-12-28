@@ -1,0 +1,21 @@
+# Fair Squares
+
+> Fair Squares is developing a community-owned affordable-housing fund. The proposed model combines shared funding, member decisions and capped rental returns. It aims for rents at least 20% below market and an annual rental return of around 3%. These are design targets, not measured outcomes or guaranteed returns.
+
+This is the informational website at https://fair-squares.nl. The prototype at https://proto.fair-squares.nl uses demo funds. Holding shares in the fund is not direct ownership of a particular home. Resident participation, tenancy terms and real-world legal and management arrangements need to be defined with local pilot partners.
+
+## Pages
+
+- [Home](https://fair-squares.nl/): The proposed funding model, sourced housing-cost data, local pilot participants and an optional acquisition-cost calculator.
+- [How it works](https://fair-squares.nl/how-it-works): Funding, property review, member votes and proposed housing management. Technical diagrams and the walkthrough are optional.
+- [About](https://fair-squares.nl/about): Mission, team, project history and pilot priorities: household budgets, secure tenancies and funding for long-term upkeep.
+- [Housing data](https://fair-squares.nl/housing-stats): Eurostat EU-SILC 2025 housing cost overburden rates and population-based estimates, with sources and methodology notes.
+- [Whitepaper](https://fair-squares.nl/whitepaper): The housing problem, proposed fund, household affordability, operating budgets, tenancy rights, governance, privacy, risk and local pilot criteria, with citations for specific policy findings.
+- [Contact](https://fair-squares.nl/find-us): Contact the team about local housing pilots, via hello@fair-squares.nl.
+
+## Resources
+
+- [Prototype demo](https://proto.fair-squares.nl/): No real funds; server-managed test accounts. The calculator uses user-entered acquisition cost and comparison rent, not market city data. Gross rent follows the prototype’s cost-based 3% rule with whole-euro monthly flooring; unused cash earns no rental income. Scenarios not meeting the 20% rent-reduction target are flagged, not adjusted to force it.
+- [Prototype source code](https://github.com/Fair-Squares/prototype-noir): MIT-licensed prototype. The model is not tied to a particular technology. It records deposits and withdrawals with demo funds; it does not collect or pay out real euros, set aside money for upkeep, or cover tenancy and land arrangements.
+- [GitHub organisation](https://github.com/Fair-Squares): All public repositories.
+- Contact: hello@fair-squares.nl

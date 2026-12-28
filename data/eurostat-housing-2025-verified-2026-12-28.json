@@ -1,0 +1,205 @@
+{
+  "checked": "2026-12-28",
+  "queries": {
+    "rates": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?format=JSON&lang=EN&sinceTimePeriod=2023&unit=PC&age=TOTAL&sex=T&rskpovth=TOTAL",
+    "population": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&lang=EN&time=2025"
+  },
+  "updated": {
+    "rates": "2026-12-08T23:00:00+0100",
+    "population": "2026-11-26T11:00:00+0100"
+  },
+  "countries": [
+    {
+      "code": "AT",
+      "population": 9197213,
+      "populationStatus": null,
+      "overburdenRate": 6.1,
+      "rateStatus": null
+    },
+    {
+      "code": "BE",
+      "population": 11883495,
+      "populationStatus": null,
+      "overburdenRate": 6.7,
+      "rateStatus": null
+    },
+    {
+      "code": "BG",
+      "population": 6437360,
+      "populationStatus": null,
+      "overburdenRate": 6.9,
+      "rateStatus": null
+    },
+    {
+      "code": "HR",
+      "population": 3874350,
+      "populationStatus": null,
+      "overburdenRate": 3.2,
+      "rateStatus": null
+    },
+    {
+      "code": "CY",
+      "population": 982966,
+      "populationStatus": null,
+      "overburdenRate": 2.4,
+      "rateStatus": null
+    },
+    {
+      "code": "CZ",
+      "population": 10909500,
+      "populationStatus": null,
+      "overburdenRate": 8.2,
+      "rateStatus": null
+    },
+    {
+      "code": "DK",
+      "population": 5992734,
+      "populationStatus": null,
+      "overburdenRate": 14.7,
+      "rateStatus": "b"
+    },
+    {
+      "code": "EE",
+      "population": 1369995,
+      "populationStatus": null,
+      "overburdenRate": 8.8,
+      "rateStatus": null
+    },
+    {
+      "code": "FI",
+      "population": 5635971,
+      "populationStatus": null,
+      "overburdenRate": 4.7,
+      "rateStatus": null
+    },
+    {
+      "code": "FR",
+      "population": 68882600,
+      "populationStatus": "p",
+      "overburdenRate": 6.4,
+      "rateStatus": null
+    },
+    {
+      "code": "DE",
+      "population": 83577140,
+      "populationStatus": null,
+      "overburdenRate": 11.2,
+      "rateStatus": null
+    },
+    {
+      "code": "EL",
+      "population": 10372335,
+      "populationStatus": null,
+      "overburdenRate": 26.4,
+      "rateStatus": null
+    },
+    {
+      "code": "HU",
+      "population": 9539502,
+      "populationStatus": null,
+      "overburdenRate": 5.3,
+      "rateStatus": null
+    },
+    {
+      "code": "IE",
+      "population": 5440278,
+      "populationStatus": null,
+      "overburdenRate": 5.3,
+      "rateStatus": null
+    },
+    {
+      "code": "IT",
+      "population": 58943464,
+      "populationStatus": null,
+      "overburdenRate": 5.0,
+      "rateStatus": null
+    },
+    {
+      "code": "LV",
+      "population": 1860565,
+      "populationStatus": null,
+      "overburdenRate": 5.7,
+      "rateStatus": null
+    },
+    {
+      "code": "LT",
+      "population": 2890664,
+      "populationStatus": null,
+      "overburdenRate": 5.7,
+      "rateStatus": "p"
+    },
+    {
+      "code": "LU",
+      "population": 681973,
+      "populationStatus": null,
+      "overburdenRate": 8.1,
+      "rateStatus": "b"
+    },
+    {
+      "code": "MT",
+      "population": 574250,
+      "populationStatus": null,
+      "overburdenRate": 6.0,
+      "rateStatus": null
+    },
+    {
+      "code": "NL",
+      "population": 18044027,
+      "populationStatus": null,
+      "overburdenRate": 6.5,
+      "rateStatus": null
+    },
+    {
+      "code": "PL",
+      "population": 36497495,
+      "populationStatus": null,
+      "overburdenRate": 4.1,
+      "rateStatus": null
+    },
+    {
+      "code": "PT",
+      "population": 11387222,
+      "populationStatus": null,
+      "overburdenRate": 6.3,
+      "rateStatus": null
+    },
+    {
+      "code": "RO",
+      "population": 19043151,
+      "populationStatus": "e",
+      "overburdenRate": 5.0,
+      "rateStatus": null
+    },
+    {
+      "code": "SK",
+      "population": 5419451,
+      "populationStatus": null,
+      "overburdenRate": 3.5,
+      "rateStatus": "b"
+    },
+    {
+      "code": "SI",
+      "population": 2130850,
+      "populationStatus": null,
+      "overburdenRate": 3.5,
+      "rateStatus": null
+    },
+    {
+      "code": "ES",
+      "population": 49128297,
+      "populationStatus": null,
+      "overburdenRate": 7.2,
+      "rateStatus": null
+    },
+    {
+      "code": "SE",
+      "population": 10587710,
+      "populationStatus": null,
+      "overburdenRate": 10.8,
+      "rateStatus": null
+    }
+  ],
+  "euRate2025": 7.6,
+  "euRate2023": 8.8,
+  "euPopulation2025": 451284558
+}

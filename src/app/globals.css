@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Fair Squares design system — tokens
+   Teal #39A6A3 · Magenta #BF1363 · Anthracite #231E23 · Mint #DEEEEA
+   ============================================================ */
+@theme {
+  /* Type families (variables injected by next/font in layout.tsx) */
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-nexa), var(--font-dm-sans), sans-serif;
+
+  /* Brand core */
+  --color-ink: #231E23;
+  --color-teal: #39A6A3;
+  --color-magenta: #BF1363;
+  --color-mint: #DEEEEA;
+  --color-off: #F7F9F8;
+  --color-paper: #FFFFFF;
+  --color-on-dark: #DEEEEA;
+
+  /* Teal scale */
+  --color-teal-50: #EAF6F5;
+  --color-teal-100: #CDE9E8;
+  --color-teal-200: #A6D7D5;
+  --color-teal-300: #74C0BE;
+  --color-teal-400: #4FB0AD;
+  --color-teal-500: #39A6A3;
+  --color-teal-600: #2E8C89;
+  --color-teal-700: #266F6D;
+  --color-teal-800: #1F5755;
+  --color-teal-900: #163E3D;
+
+  /* Magenta scale */
+  --color-magenta-50: #FCE8F1;
+  --color-magenta-100: #F7C2DA;
+  --color-magenta-200: #EE8DB8;
+  --color-magenta-300: #E25593;
+  --color-magenta-400: #D02E78;
+  --color-magenta-500: #BF1363;
+  --color-magenta-600: #A20F53;
+  --color-magenta-700: #800B41;
+  --color-magenta-800: #5E0830;
+  --color-magenta-900: #3E0520;
+
+  /* Neutral / ink scale */
+  --color-ink-50: #F7F6F7;
+  --color-ink-100: #F0EEF0;
+  --color-ink-200: #E4E1E4;
+  --color-ink-300: #CBC7CB;
+  --color-ink-400: #A8A2A8;
+  --color-ink-500: #837D83;
+  --color-ink-600: #635D63;
+  --color-ink-700: #4A444A;
+  --color-ink-800: #322C32;
+  --color-ink-900: #231E23;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-off);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  /* Sticky nav offset for in-page anchors */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+  }
+}
+
+@layer components {
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-teal-700);
+    outline-offset: 3px;
+  }
+
+  :where(a, button, input, summary) { touch-action: manipulation; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  /* Impact calculator range slider */
+  .fs-range {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 44px;
+    padding-block: 19px;
+    background-clip: content-box;
+    border-radius: 999px;
+    background: var(--color-ink-200);
+  }
+  .fs-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-teal);
+    box-shadow: 0 2px 8px rgba(35, 30, 35, 0.25);
+    cursor: pointer;
+  }
+  .fs-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-teal);
+    box-shadow: 0 2px 8px rgba(35, 30, 35, 0.25);
+    cursor: pointer;
+  }
+
+  /* Dotted texture for dark panels */
+  .fs-dots {
+    background-image: radial-gradient(rgba(57, 166, 163, 0.22) 1.4px, transparent 1.4px);
+    background-size: 26px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
