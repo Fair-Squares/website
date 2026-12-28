@@ -38,27 +38,6 @@ export function ArrowUpRight(props: IconProps) {
   )
 }
 
-export function Vote(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m9 12 2 2 4-4" />
-      <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z" />
-      <path d="M22 19H2" />
-    </Icon>
-  )
-}
-
-export function Coins(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="8" cy="8" r="6" />
-      <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
-      <path d="M7 6h1v4" />
-      <path d="m16.71 13.88.7.71-2.82 2.82" />
-    </Icon>
-  )
-}
-
 export function Layers(props: IconProps) {
   return (
     <Icon {...props}>
