@@ -8,7 +8,7 @@ import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   title: 'Fair Squares | Community-funded affordable housing',
-  description: 'A community-owned housing fund in development, focused on affordable homes, capped returns and resident participation.',
+  description: 'We are developing a community-owned fund for affordable homes, with shared decisions and a capped return.',
   applicationName: 'Fair Squares',
   authors: { name: 'Fair Squares' },
   keywords: ['affordable housing', 'housing inequality', 'community housing', 'housing finance', 'resident participation'],

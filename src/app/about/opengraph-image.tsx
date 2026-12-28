@@ -1,6 +1,6 @@
 import { ogContentType, ogSize, renderOgCard } from '@/lib/ogCard'
 
-const title = 'Housing needs come first'
+const title = 'People, not profit'
 
 export const alt = `Fair Squares: ${title}`
 export const size = ogSize

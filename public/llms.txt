@@ -6,16 +6,16 @@ This is the informational website at https://fair-squares.nl. The prototype at h
 
 ## Pages
 
-- [Home](https://fair-squares.nl/): The proposed funding model, sourced housing-cost data, local pilot participants and an optional acquisition-cost calculator.
-- [How it works](https://fair-squares.nl/how-it-works): Funding, property review, member votes and proposed housing management. Technical diagrams and the walkthrough are optional.
-- [About](https://fair-squares.nl/about): Mission, team, project history and pilot priorities: household budgets, secure tenancies and funding for long-term upkeep.
-- [Housing data](https://fair-squares.nl/housing-stats): Eurostat EU-SILC 2025 housing cost overburden rates and population-based estimates, with sources and methodology notes.
+- [Home](https://fair-squares.nl/): What Fair Squares proposes, the scale of the housing cost problem and how partners can help shape a pilot.
+- [How it works](https://fair-squares.nl/how-it-works): The six steps from members’ money to rent, a calculator, what the technology can and cannot do, and what works today.
+- [About](https://fair-squares.nl/about): Our mission, what an affordable home needs, the team and the project history.
+- [Housing data](https://fair-squares.nl/housing-stats): Eurostat EU-SILC 2025 housing cost overburden rates for all 27 EU countries, with estimated numbers of people, sources and method.
 - [Whitepaper](https://fair-squares.nl/whitepaper): The housing problem, proposed fund, household affordability, operating budgets, tenancy rights, governance, technology, privacy, risk and local pilot criteria, with citations for specific policy findings.
-- [Contact](https://fair-squares.nl/find-us): Contact the team about local housing pilots, via hello@fair-squares.nl.
+- [Contact](https://fair-squares.nl/find-us): What to tell the team about homes, local needs or membership, via hello@fair-squares.nl.
 
 ## Resources
 
-- [Prototype demo](https://proto.fair-squares.nl/): No real funds; server-managed test accounts. The calculator uses user-entered acquisition cost and comparison rent, not market city data. Gross rent follows the prototype’s cost-based 3% rule with whole-euro monthly flooring; unused cash earns no rental income. Rents above the comparison are shown as such.
+- [Prototype demo](https://proto.fair-squares.nl/): No real funds; server-managed test accounts. The calculator on the How it works page uses user-entered acquisition cost and comparison rent, not market city data. Gross rent follows the prototype’s cost-based 3% rule with whole-euro monthly flooring; unused cash earns no rental income. Rents above the comparison are shown as such.
 - [Prototype source code](https://github.com/Fair-Squares/prototype-noir): MIT-licensed prototype. It uses decentralised technology with public fund totals and private member records; the model does not depend on one network. It records deposits and withdrawals with demo funds; it does not collect or pay out real euros, set aside money for upkeep, or cover tenancy and land arrangements.
 - [GitHub organisation](https://github.com/Fair-Squares): All public repositories.
 - Contact: hello@fair-squares.nl

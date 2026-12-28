@@ -12,20 +12,20 @@ export function HomeHero() {
           </h1>
           <p className="text-xl leading-[1.6] text-ink-700 max-w-[480px] mt-7">
             Housing costs leave too many people with too little to live on.
-            We are developing a community-owned fund to help finance affordable homes,
-            share decisions and keep returns capped.
+            We are developing a community-owned fund that helps pay for affordable homes,
+            with shared decisions and a capped return.
           </p>
           <div className="flex gap-3 mt-8 flex-wrap">
             <Link href="/how-it-works" className="inline-flex items-center gap-2 px-7 py-4 rounded-full text-base font-bold text-white bg-teal-700 hover:bg-teal-800">
-              How the model works <ArrowRight className="w-4 h-4" />
+              See how it works <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/find-us" className="inline-flex items-center px-7 py-4 rounded-full text-base font-bold text-ink border-[1.5px] border-ink hover:bg-ink hover:text-white">
               Discuss a housing pilot
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-ink-600 max-w-[480px] mt-7">
-            The model aims for a capped annual rental return of around 3%. This is a design goal,
-            not a guaranteed return. Rents need to be set locally, around what residents can afford.
+            We aim for a rental return capped at around 3% a year. This is a design goal, not a
+            guarantee. Rents need to be set locally, around what residents can afford.
           </p>
         </div>
         <div className="xl:-mr-16"><StreetCompare /></div>

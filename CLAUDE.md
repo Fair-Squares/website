@@ -38,7 +38,8 @@ The visual design follows the Fair Squares design system (teal `#39A6A3`, magent
 ### Pages and components
 
 - Routes: `/` `/how-it-works` `/housing-stats` `/about` `/whitepaper` `/find-us`. Home is composed from `src/components/sections/*`; other pages are mostly self-contained in their `page.tsx`.
-- Server components by default. The only client components are `Navigation` (scroll/menu state), `sections/StreetCompare` (before-and-after slider), `sections/ImpactCalculator` (slider + cost inputs), and `sections/FlowchartLightbox` (zoom overlay). Keep new work server-side unless it genuinely needs state.
+- Server components by default. The only client components are `Navigation` (scroll/menu state), `sections/StreetCompare` (before-and-after slider) and `sections/ImpactCalculator` (slider + cost inputs). Keep new work server-side unless it genuinely needs state.
+- One job per page: home introduces the model, `/how-it-works` holds the six steps, the calculator (`#calculator`), the technology and the prototype status, `/housing-stats` holds data only, `/about` holds the people and history, `/find-us` says what to write about. Do not repeat a section on two pages.
 - Every page exports full `metadata` (twitter card, canonical) and has an `opengraph-image.tsx` beside it, rendered at build time by `src/lib/ogCard.tsx`; don't set `images` in metadata. When adding/removing a page, also update: `src/app/sitemap.ts`, `public/llms.txt`, and nav/footer links. `public/robots.txt` and `llms.txt` deliberately welcome AI crawlers.
 - Redirects for removed/legacy URLs live in `next.config.ts` (`/how` → `/how-it-works`, `/docs` → `/whitepaper`). Add a redirect whenever a public URL is removed.
 
