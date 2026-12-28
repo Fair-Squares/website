@@ -39,72 +39,35 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    number: 1,
     title: 'Housing fund',
     text: 'Verified members pool money to help finance homes. Withdrawal depends on available capital and the fund’s rules; it is not guaranteed instant access.',
-    image: '/images/illustrations/invest-piggybank.png',
-    alt: 'Housing fund piggy bank',
-    imageWidth: 1279,
-    imageHeight: 1490,
-    imgClass: 'max-w-[70%]',
+    image: { src: '/images/illustrations/invest-piggybank.png', alt: 'Hands putting money into a piggy bank', width: 1279, height: 1490 },
   },
   {
-    number: 2,
     title: 'Submit a home',
     text: 'Property owners submit a valuation and building assessment. Reviewers check land and ownership terms, local housing needs, repairs and energy performance alongside the purchase cost.',
-    image: '/images/illustrations/propose-housing.png',
-    alt: 'Proposing a home',
-    imageWidth: 1640,
-    imageHeight: 1208,
-    imgClass: 'max-w-[78%]',
+    image: { src: '/images/illustrations/propose-housing.png', alt: 'A drawing of a row of homes with an energy rating', width: 1640, height: 1208 },
   },
   {
-    number: 4,
+    title: 'Assessment & governance',
+    text: 'The proposed process combines council review with an eligible-member vote before funding. Resident participation needs separate pilot rules.',
+    image: { src: '/images/illustrations/governance-table.png', alt: 'People discussing a housing plan at a round table', width: 1898, height: 1428 },
+    parts: [
+      { Icon: ClipboardCheck, title: 'Housing council review', text: 'Reviewers should assess price, housing need, building condition and the full budget. The prototype records their assessment.' },
+      { Icon: Vote, title: 'Member vote', text: 'Eligible members vote on the reviewed funding proposal.' },
+    ],
+  },
+  {
     title: 'Fund approved homes',
     text: 'Approved homes receive funding when capital is available. Members hold shares in the fund, rather than direct ownership of a particular home.',
-    image: '/images/illustrations/ownership-distribute.png',
-    alt: 'Distributing ownership',
-    imageWidth: 1782,
-    imageHeight: 1276,
-    imgClass: 'max-w-[82%]',
+    image: { src: '/images/illustrations/house.png', alt: 'A funded home', width: 999, height: 963 },
   },
   {
-    number: 5,
     title: 'Manage homes with residents',
     text: 'A housing provider would manage homes and tenant applications. The pilot must agree eligibility, secure tenancy terms, rent reviews, maintenance funding and residents’ role in decisions.',
-    image: '/images/illustrations/matching-tenants.png',
-    alt: 'Matching tenants to homes',
-    imageWidth: 1763,
-    imageHeight: 1378,
-    imgClass: 'max-w-[82%]',
+    image: { src: '/images/illustrations/matching-tenants.png', alt: 'Households matched with different homes', width: 1763, height: 1378 },
   },
 ]
-
-function StepCard({ image, alt, imageWidth, imageHeight, imgClass }: (typeof steps)[number]) {
-  return (
-    <div className="bg-white border border-ink-200 rounded-3xl p-8 flex items-center justify-center shadow-[0_10px_30px_rgba(35,30,35,0.06)]">
-      <Image
-        src={image}
-        alt={alt}
-        width={imageWidth}
-        height={imageHeight}
-        className={`${imgClass} max-h-[240px] w-auto h-auto`}
-        sizes="(max-width: 1024px) 80vw, 480px"
-      />
-    </div>
-  )
-}
-
-function StepHeading({ number, title }: { number: number; title: string }) {
-  return (
-    <div className="flex items-center gap-3.5">
-      <span className="w-[42px] h-[42px] rounded-full bg-teal text-white font-display font-black text-lg flex items-center justify-center flex-none">
-        {number}
-      </span>
-      <h3 className="font-display font-extrabold text-[26px] leading-[1.15] tracking-[-.01em] text-ink">{title}</h3>
-    </div>
-  )
-}
 
 const technology = [
   {
@@ -146,8 +109,6 @@ const prototypeStatus = [
 ]
 
 export default function HowItWorksPage() {
-  const [step1, step2, step4, step5] = steps
-
   return (
     <>
       {/* Hero */}
@@ -165,95 +126,41 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="pt-24 pb-10">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          {/* Step 1 */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-12 items-center mb-9">
-            <StepCard {...step1} />
-            <div>
-              <StepHeading number={step1.number} title={step1.title} />
-              <p className="text-[17px] leading-[1.65] text-ink-600 mt-4">{step1.text}</p>
-            </div>
-          </div>
-
-          {/* Step 2 (reversed) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-12 items-center mb-9">
-            <div className="order-2 lg:order-1">
-              <StepHeading number={step2.number} title={step2.title} />
-              <p className="text-[17px] leading-[1.65] text-ink-600 mt-4">{step2.text}</p>
-            </div>
-            <div className="order-1 lg:order-2">
-              <StepCard {...step2} />
-            </div>
-          </div>
-
-          {/* Step 3 with substeps */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-12 items-center mb-9">
-            <div className="bg-white border border-ink-200 rounded-3xl p-8 flex items-center justify-center shadow-[0_10px_30px_rgba(35,30,35,0.06)]">
-              <Image
-                src="/images/illustrations/governance-table.png"
-                alt="Governance round table"
-                width={1898}
-                height={1428}
-                className="max-w-[88%] max-h-[240px] w-auto h-auto"
-                sizes="(max-width: 1024px) 80vw, 480px"
-              />
-            </div>
-            <div>
-              <StepHeading number={3} title="Assessment & governance" />
-              <p className="text-[17px] leading-[1.65] text-ink-600 mt-4 mb-[18px]">
-                The proposed process combines council review with an eligible-member vote
-                before funding. Resident participation needs separate pilot rules.
-              </p>
-              <div className="flex flex-col gap-3">
-                <div className="bg-white border border-ink-200 rounded-2xl px-[18px] py-4">
-                  <div className="flex items-center gap-2.5 mb-1.5">
-                    <span className="w-[30px] h-[30px] rounded-lg bg-mint text-teal-700 flex items-center justify-center flex-none">
-                      <ClipboardCheck className="w-4 h-4" />
-                    </span>
-                    <h4 className="font-sans text-[15px] font-bold leading-[1.2] text-ink">Housing council review</h4>
-                  </div>
-                  <p className="text-sm leading-[1.55] text-ink-600">
-                    Reviewers should assess price, housing need, building condition and
-                    the full budget. The prototype records their assessment.
-                  </p>
-                </div>
-                <div className="bg-white border border-ink-200 rounded-2xl px-[18px] py-4">
-                  <div className="flex items-center gap-2.5 mb-1.5">
-                    <span className="w-[30px] h-[30px] rounded-lg bg-mint text-teal-700 flex items-center justify-center flex-none">
-                      <Vote className="w-4 h-4" />
-                    </span>
-                    <h4 className="font-sans text-[15px] font-bold leading-[1.2] text-ink">Member vote</h4>
-                  </div>
-                  <p className="text-sm leading-[1.55] text-ink-600">
-                    Eligible members vote on the reviewed funding proposal.
-                  </p>
-                </div>
+      {/* Funding process */}
+      <section className="py-20 lg:py-24">
+        <ol className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-16 lg:space-y-20">
+          {steps.map(({ title, text, image, parts }, index) => (
+            <li key={title} className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+              <div className="flex h-[260px] items-center justify-center lg:h-[320px] lg:group-even:order-last">
+                <Image {...image} alt={image.alt} className="max-h-full w-auto max-w-[85%] object-contain" sizes="(max-width: 1024px) 80vw, 480px" />
               </div>
-            </div>
-          </div>
-
-          {/* Step 4 (reversed) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] gap-12 items-center mb-9">
-            <div className="order-2 lg:order-1">
-              <StepHeading number={step4.number} title={step4.title} />
-              <p className="text-[17px] leading-[1.65] text-ink-600 mt-4">{step4.text}</p>
-            </div>
-            <div className="order-1 lg:order-2">
-              <StepCard {...step4} />
-            </div>
-          </div>
-
-          {/* Step 5 */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-12 items-center">
-            <StepCard {...step5} />
-            <div>
-              <StepHeading number={step5.number} title={step5.title} />
-              <p className="text-[17px] leading-[1.65] text-ink-600 mt-4">{step5.text}</p>
-            </div>
-          </div>
-        </div>
+              <div>
+                <div className="flex items-center gap-3.5">
+                  <span aria-hidden="true" className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full bg-teal-700 font-display text-lg font-black text-white">
+                    {index + 1}
+                  </span>
+                  <h2 className="font-display font-extrabold text-[clamp(26px,2.6vw,34px)] leading-[1.15] tracking-[-.01em] text-ink">{title}</h2>
+                </div>
+                <p className="text-[17px] leading-[1.65] text-ink-700 mt-4">{text}</p>
+                {parts ? (
+                  <ul className="mt-6 space-y-5">
+                    {parts.map(({ Icon, title: partTitle, text: partText }) => (
+                      <li key={partTitle} className="flex gap-4">
+                        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-mint text-teal-700">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <h3 className="font-sans text-base font-bold leading-[1.3] text-ink">{partTitle}</h3>
+                          <p className="text-[15px] leading-[1.55] text-ink-600 mt-1">{partText}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Prototype status */}
