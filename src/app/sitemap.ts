@@ -1,42 +1,17 @@
-// src/app/sitemap.ts
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next'
+
+const BASE_URL = 'https://fair-squares.nl'
+
+// Change a page's date when its content changes. Search engines ignore dates that are always new.
+const pages = [
+  { path: '', lastModified: '2026-12-28' },
+  { path: '/how-it-works', lastModified: '2026-12-28' },
+  { path: '/housing-stats', lastModified: '2026-12-28' },
+  { path: '/whitepaper', lastModified: '2026-12-28' },
+  { path: '/about', lastModified: '2026-12-28' },
+  { path: '/find-us', lastModified: '2026-12-28' },
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://fair-squares.nl';
-  
-  // Define all static routes
-  const routes = [
-    {
-      url: `${baseUrl}`,
-      changeFrequency: 'weekly' as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/how-it-works`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/housing-stats`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/whitepaper`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/find-us`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.6,
-    },
-  ];
-
-  return routes;
+  return pages.map(({ path, lastModified }) => ({ url: `${BASE_URL}${path}`, lastModified }))
 }
