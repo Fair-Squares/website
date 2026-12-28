@@ -2,6 +2,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from '@/components/icons'
+import { JsonLd, ORGANIZATION_ID, SITE_URL } from '@/components/JsonLd'
 import {
   affectedPeople,
   DATA_YEAR,
@@ -81,12 +82,26 @@ const gaps = [
   { title: 'Differences within a country', text: 'A national rate hides differences between cities, neighbourhoods and income groups. A local pilot needs local figures.' },
 ]
 
+const datasetData = {
+  '@type': 'Dataset',
+  name: `Housing cost overburden in the EU, ${DATA_YEAR}`,
+  description: `The share of people in each of the 27 EU countries whose household spends more than 40% of its disposable income on housing in ${DATA_YEAR}, with an estimate of the number of people. Based on Eurostat data.`,
+  url: `${SITE_URL}/housing-stats`,
+  temporalCoverage: String(DATA_YEAR),
+  spatialCoverage: 'European Union',
+  variableMeasured: ['Housing cost overburden rate (%)', 'Estimated number of people overburdened'],
+  isBasedOn: [SOURCES.eurostatOverburden.url, SOURCES.eurostatPopulation.url],
+  isAccessibleForFree: true,
+  creator: { '@id': ORGANIZATION_ID },
+}
+
 const linkClass = 'underline underline-offset-2 hover:text-teal-700'
 const h2Class = 'font-display font-extrabold text-[clamp(28px,3.2vw,42px)] leading-[1.12] tracking-[-.01em] text-ink'
 
 export default function HousingStatsPage() {
   return (
     <>
+      <JsonLd data={datasetData} />
       {/* Header, with the definition the rest of the page depends on */}
       <section className="pt-16 lg:pt-20 pb-16">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-12 lg:gap-16 items-center">

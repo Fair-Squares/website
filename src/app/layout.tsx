@@ -3,8 +3,38 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
+import { JsonLd, ORGANIZATION_ID, SITE_URL } from '@/components/JsonLd'
 import { nexa, dmSans } from '@/lib/fonts'
 import { Analytics } from "@vercel/analytics/next"
+
+const siteData = {
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: 'Fair Squares',
+      legalName: 'Fair Squares B.V.',
+      url: SITE_URL,
+      logo: `${SITE_URL}/android-chrome-512x512.png`,
+      email: 'hello@fair-squares.nl',
+      description: 'Fair Squares is developing a community-owned fund that helps pay for affordable homes, with shared decisions and a capped return.',
+      address: { '@type': 'PostalAddress', addressCountry: 'NL' },
+      sameAs: [
+        'https://github.com/Fair-Squares',
+        'https://www.linkedin.com/company/fairsquares/',
+        'https://x.com/FairSquares',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Fair Squares',
+      url: SITE_URL,
+      inLanguage: 'en-GB',
+      publisher: { '@id': ORGANIZATION_ID },
+    },
+  ],
+}
 
 export const metadata: Metadata = {
   title: 'Fair Squares | Community-funded affordable housing',
@@ -44,11 +74,12 @@ export default async function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className={`scroll-smooth ${nexa.variable} ${dmSans.variable}`}
       data-scroll-behavior="smooth"
     >
       <body className="font-sans antialiased">
+        <JsonLd data={siteData} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-ink focus:p-4">Skip to content</a>
         <Navigation />
         <main id="main">

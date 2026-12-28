@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { JsonLd, ORGANIZATION_ID, SITE_URL } from '@/components/JsonLd'
 
 export const dynamic = 'force-static'
 export const revalidate = false
@@ -48,8 +49,21 @@ function ContentsLinks() {
   return <div className="flex flex-col gap-0.5">{tocItems.map(([id, label]) => <a key={id} href={`#${id}`} className="flex min-h-11 items-center text-sm font-medium leading-[1.35] text-ink-600 px-2.5 py-[7px] rounded-lg transition-colors hover:bg-teal-50 hover:text-teal-700">{label}</a>)}</div>
 }
 
+const articleData = {
+  '@type': 'Article',
+  headline: 'Shared funding for affordable homes',
+  description,
+  url: `${SITE_URL}/whitepaper`,
+  dateModified: '2026-12-28',
+  inLanguage: 'en-GB',
+  isAccessibleForFree: true,
+  author: { '@id': ORGANIZATION_ID },
+  publisher: { '@id': ORGANIZATION_ID },
+}
+
 export default function WhitepaperPage() {
   return <>
+    <JsonLd data={articleData} />
     <section className="pt-16 pb-10">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
         <div className="max-w-[760px]">

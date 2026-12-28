@@ -1,8 +1,8 @@
 # Fair Squares
 
-> Fair Squares is developing a community-owned affordable-housing fund. The proposed model combines shared funding, member decisions and capped rental returns. It aims for a capped annual rental return of around 3%. This is a design target, not a guaranteed return.
+> Fair Squares is developing a community-owned fund that helps pay for affordable homes, with shared decisions and a capped return. The aim is a rental return capped at around 3% a year. This is a design goal, not a guarantee.
 
-This is the informational website at https://fair-squares.nl. The prototype at https://proto.fair-squares.nl uses demo funds. Holding shares in the fund is not direct ownership of a particular home. Resident participation, tenancy terms and real-world legal and management arrangements need to be defined with local pilot partners.
+This is the informational website at https://fair-squares.nl. The demo at https://proto.fair-squares.nl uses no real money. The fund is not open yet and no homes have been delivered. Fair Squares is based in the Netherlands and is looking for partners for a first local pilot. Holding shares in the fund is not direct ownership of a particular home. Resident participation, tenancy terms and real-world legal and management arrangements need to be defined with local pilot partners.
 
 ## Pages
 
