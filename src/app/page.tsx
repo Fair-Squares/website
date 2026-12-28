@@ -4,6 +4,7 @@ import { HomeHero } from '@/components/sections/HomeHero'
 import { CrisisStats } from '@/components/sections/CrisisStats'
 import { HowSteps } from '@/components/sections/HowSteps'
 import { ImpactCalculator } from '@/components/sections/ImpactCalculator'
+import { OpenRecords } from '@/components/sections/OpenRecords'
 import { HousingPartners } from '@/components/sections/HousingPartners'
 import { ClosingCta } from '@/components/sections/ClosingCta'
 
@@ -38,6 +39,7 @@ export default function Page() {
       <HomeHero />
       <CrisisStats />
       <HowSteps />
+      <OpenRecords />
       <HousingPartners />
       <section id="calculator" className="max-w-[1120px] mx-auto px-5 sm:px-8 py-12 scroll-mt-24">
         <details className="border border-ink-200 rounded-[22px] overflow-hidden">

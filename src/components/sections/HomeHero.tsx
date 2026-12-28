@@ -25,8 +25,8 @@ export function HomeHero() {
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-ink-600 mt-6">
-            Model targets: rents at least 20% below market and a capped annual rental return of around 3%.
-            These are design goals, not delivered results or guaranteed returns.
+            The model aims for a capped annual rental return of around 3%. This is a design goal,
+            not a guaranteed return. Rents need to be set locally, around what residents can afford.
           </p>
         </div>
         <div className="relative aspect-square rounded-[28px] bg-mint overflow-hidden flex items-center justify-center">

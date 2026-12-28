@@ -10,7 +10,7 @@ const steps = [
   {
     Icon: Scale,
     title: 'Cap the return',
-    text: 'Aim for an annual rental return capped at around 3% and rents at least 20% below market. These targets need to fit the project’s full costs.',
+    text: 'Aim for an annual rental return capped at around 3%, so rent can follow the cost of the home rather than the market. The target needs to fit the project’s full costs.',
   },
   {
     Icon: Vote,

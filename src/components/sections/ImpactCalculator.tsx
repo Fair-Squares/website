@@ -53,10 +53,8 @@ export function ImpactCalculator() {
                 <p className="text-sm leading-relaxed text-on-dark mt-2">
                   {result.rentReductionPct >= 0 ? `${result.rentReductionPct.toFixed(1)}% below` : `${Math.abs(result.rentReductionPct).toFixed(1)}% above`} the comparison rent you entered.
                 </p>
-                <p className={`text-sm leading-relaxed mt-3 ${result.meetsAffordabilityTarget ? 'text-on-dark' : 'text-white font-bold'}`} role={result.meetsAffordabilityTarget ? undefined : 'status'}>
-                  {result.meetsAffordabilityTarget
-                    ? 'The calculated rent is at least 20% below your comparison input. This does not verify market rent or household affordability.'
-                    : 'This scenario does not meet the 20% below-market rent target. The acquisition cost or funding terms would need to change.'}
+                <p className="text-sm leading-relaxed text-on-dark mt-3">
+                  This comparison does not verify market rent or household affordability.
                 </p>
                 {result.homes === 0 ? <p className="text-sm font-semibold mt-3">The budget cannot buy one home at this price; no rental income is shown.</p> : null}
               </div>
