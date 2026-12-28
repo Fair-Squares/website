@@ -10,11 +10,11 @@
 
 export const DATA_YEAR = 2025
 export const DATA_CHECKED_ON = '28 December 2026'
-export const DATA_QUALITY_NOTE = '2025 flags: breaks in the rate series for Denmark, Luxembourg and Slovakia; Lithuania’s rate and France’s population are provisional; Romania’s population is estimated. The EU population aggregate is estimated and provisional.'
+export const DATA_QUALITY_NOTE = 'Eurostat marks some 2025 figures: the rates for Denmark, Luxembourg and Slovakia are not directly comparable with earlier years, the rate for Lithuania and the population of France are provisional, and the population of Romania is an estimate.'
 
 export const SOURCES = {
   definition: {
-    label: 'Eurostat housing cost overburden definition',
+    label: 'Eurostat, housing cost overburden rate',
     url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate',
   },
   eurostatOverburden: {

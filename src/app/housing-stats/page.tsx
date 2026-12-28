@@ -1,11 +1,13 @@
 // src/app/housing-stats/page.tsx
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight } from '@/components/icons'
 import {
   affectedPeople,
   DATA_YEAR,
   DATA_CHECKED_ON,
   DATA_QUALITY_NOTE,
+  EU_AFFECTED_TOTAL,
   EU_HOUSING,
   EU_OVERBURDEN_RATE,
   SOURCES,
@@ -16,214 +18,193 @@ export const dynamic = 'force-static'
 export const revalidate = false
 
 export const metadata: Metadata = {
-  title: 'Housing costs and inequality | Fair Squares',
-  description: `Eurostat housing-cost overburden rates for ${DATA_YEAR}, with approximate country headcounts, sources and methodology.`,
+  title: 'Housing data | Fair Squares',
+  description: `Where housing takes more than 40% of household income: Eurostat rates for all 27 EU countries in ${DATA_YEAR}, with estimated numbers of people and sources.`,
   openGraph: {
-    title: 'Housing costs and inequality | Fair Squares',
-    description: `Eurostat housing-cost overburden rates for ${DATA_YEAR}, with approximate country headcounts, sources and methodology.`,
+    title: 'Housing data | Fair Squares',
+    description: `Where housing takes more than 40% of household income: Eurostat rates for all 27 EU countries in ${DATA_YEAR}, with estimated numbers of people and sources.`,
     url: '/housing-stats',
     siteName: 'Fair Squares',
-    locale: 'en_US',
+    locale: 'en_GB',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Housing costs and inequality | Fair Squares',
-    description: 'EU housing-cost overburden rates and approximate headcounts, with sources and methodology.',
+    title: 'Housing data | Fair Squares',
+    description: `Where housing takes more than 40% of household income: Eurostat rates for all 27 EU countries in ${DATA_YEAR}.`,
   },
   alternates: {
     canonical: '/housing-stats',
   },
 }
 
-// Largest affected populations first, with the remaining countries combined.
-function buildRanking() {
-  const ranked = EU_HOUSING
-    .map((c) => ({ name: c.name, value: affectedPeople(c) }))
-    .sort((a, b) => b.value - a.value)
-  const total = ranked.reduce((sum, c) => sum + c.value, 0)
-  const top = ranked.slice(0, 8)
-  const rest = ranked.slice(8)
-  const other = { name: `Other ${rest.length} countries`, value: rest.reduce((sum, c) => sum + c.value, 0) }
-  const max = Math.max(top[0].value, other.value)
-  const row = (c: { name: string; value: number }) => ({
-    ...c,
-    share: (c.value / total) * 100,
-    width: (c.value / max) * 100,
-  })
-  return { top: top.map(row), other: row(other), total }
-}
+const highestRate = Math.max(...EU_HOUSING.map((country) => country.overburdenRate))
 
-const fmt = (n: number) => `≈${(Math.round(n / 1000) * 1000).toLocaleString('en-US')}`
+const rows = [
+  ...EU_HOUSING.map((country) => ({
+    name: country.name,
+    rate: country.overburdenRate,
+    people: affectedPeople(country),
+    seriesBreak: country.seriesBreak ?? false,
+    isEu: false,
+  })),
+  { name: 'EU overall', rate: EU_OVERBURDEN_RATE, people: EU_AFFECTED_TOTAL, seriesBreak: false, isEu: true },
+].sort((a, b) => b.rate - a.rate)
+
+const byPeople = [...EU_HOUSING].sort((a, b) => affectedPeople(b) - affectedPeople(a))
+const mostPeople = byPeople[0]
+const highest = EU_HOUSING.find((country) => country.overburdenRate === highestRate)!
+const aboveAverage = EU_HOUSING.filter((country) => country.overburdenRate > EU_OVERBURDEN_RATE).length
+
+const millions = (people: number, digits = 1) => `${(people / 1e6).toFixed(digits)} million`
+const people = (count: number) =>
+  count >= 1e6 ? millions(count) : (Math.round(count / 1000) * 1000).toLocaleString('en-GB')
+
+const findings = [
+  {
+    title: 'Highest rate',
+    text: `In ${highest.name}, housing costs overburden ${highest.overburdenRate}% of people. That is the highest rate in the EU.`,
+  },
+  {
+    title: 'Most people',
+    text: `${mostPeople.name} has the most people affected: about ${millions(affectedPeople(mostPeople))}, or ${Math.round((affectedPeople(mostPeople) / EU_AFFECTED_TOTAL) * 100)}% of the EU total.`,
+  },
+  {
+    title: 'Above the average',
+    text: `${aboveAverage} of the 27 countries have a rate above the EU average of ${EU_OVERBURDEN_RATE}%.`,
+  },
+]
+
+const gaps = [
+  { title: 'People without a home', text: 'The survey covers people in private households. It leaves out people who are homeless or live in institutions.' },
+  { title: 'People who cannot move', text: 'Someone who stays with family or in an unsuitable home because nothing else is affordable may not appear as overburdened.' },
+  { title: 'Differences within a country', text: 'A national rate hides differences between cities, neighbourhoods and income groups. A local pilot needs local figures.' },
+]
+
+const linkClass = 'underline underline-offset-2 hover:text-teal-700'
+const h2Class = 'font-display font-extrabold text-[clamp(28px,3.2vw,42px)] leading-[1.12] tracking-[-.01em] text-ink'
 
 export default function HousingStatsPage() {
-  const { top, other, total } = buildRanking()
-  const greece = EU_HOUSING.find((c) => c.code === 'EL')!
-  const denmark = EU_HOUSING.find((c) => c.code === 'DK')!
-  const sweden = EU_HOUSING.find((c) => c.code === 'SE')!
-
   return (
     <>
-      {/* Header */}
-      <section className="pt-20 pb-10">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 text-center">
-          <div className="text-[13px] font-bold uppercase tracking-[.14em] text-teal-700">Housing costs and inequality</div>
-          <h1 className="font-display font-black text-[clamp(36px,4.4vw,58px)] leading-[1.06] tracking-[-.02em] text-ink max-w-[820px] mx-auto mt-4">
-            A continent struggling with housing costs
-          </h1>
-          <p className="text-[19px] leading-[1.6] text-ink-600 max-w-[700px] mx-auto mt-5">
-            In {DATA_YEAR}, {EU_OVERBURDEN_RATE}% of people in EU private households faced
-            housing-cost overburden. The country estimates below show how the affected
-            population is distributed, not everyone who cannot find a suitable home.
-          </p>
-        </div>
-      </section>
-
-      {/* Data grid */}
-      <section className="pt-6 pb-24">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)] gap-[22px] items-start">
-          <div className="flex flex-col gap-5">
-            <div className="bg-white border border-ink-200 rounded-[22px] p-[30px] shadow-[0_8px_24px_rgba(35,30,35,0.05)]">
-              <h2 className="font-sans text-[19px] font-bold text-ink mb-5">By the numbers</h2>
-              <div className="flex flex-col gap-[18px]">
-                <div>
-                  <div className="text-[13px] font-medium text-ink-600">Estimated affected population</div>
-                  <div className="flex items-baseline gap-[9px] mt-1.5 flex-wrap">
-                    <span className="font-display font-black text-[30px] leading-none tracking-[-.02em] text-teal-700">
-                      {fmt(total)}
-                    </span>
-                    <span className="text-xs font-semibold text-teal-700 bg-teal-50 px-2 py-1 rounded-md">
-                      Approximate EU-27 estimate
-                    </span>
-                  </div>
-                </div>
-                <div className="h-px bg-ink-100" />
-                <div>
-                  <div className="text-[13px] font-medium text-ink-600">Largest estimated affected population</div>
-                  <div className="font-display font-extrabold text-xl leading-[1.1] text-ink mt-1.5">
-                    {top[0].name}, {fmt(top[0].value)}
-                  </div>
-                </div>
-                <div className="h-px bg-ink-100" />
-                <div>
-                  <div className="text-[13px] font-medium text-ink-600">EU private-household overburden rate</div>
-                  <div className="font-display font-extrabold text-xl leading-[1.1] text-ink mt-1.5">
-                    {EU_OVERBURDEN_RATE}%
-                    <span className="font-sans text-xs font-medium text-ink-600"> &nbsp;Eurostat EU-27 aggregate</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border border-ink-200 rounded-[22px] p-[30px] shadow-[0_8px_24px_rgba(35,30,35,0.05)]">
-              <h2 className="font-sans text-[19px] font-bold text-ink mb-4">Key insights</h2>
-              <div className="flex flex-col gap-3">
-                <div className="flex gap-[11px] items-start">
-                  <span className="w-[7px] h-[7px] rounded-full bg-magenta mt-[7px] flex-none" />
-                  <span className="text-[15px] leading-[1.5] text-ink-700">
-                    Greece has the highest burden rate in the EU at{' '}
-                    <strong className="text-ink font-semibold">{greece.overburdenRate}%</strong>.
-                  </span>
-                </div>
-
-                <div className="flex gap-[11px] items-start">
-                  <span className="w-[7px] h-[7px] rounded-full bg-teal mt-[7px] flex-none" />
-                  <span className="text-[15px] leading-[1.5] text-ink-700">
-                    Denmark at{' '}
-                    <strong className="text-ink font-semibold">{denmark.overburdenRate}%</strong>* and
-                    Sweden at <strong className="text-ink font-semibold">{sweden.overburdenRate}%</strong> are above the published EU rate.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white border border-ink-200 rounded-[22px] px-6 py-8 sm:px-10 sm:py-9 shadow-[0_8px_24px_rgba(35,30,35,0.05)]">
-            <h2 className="font-sans text-[19px] font-bold text-ink">Where people are overburdened</h2>
-            <p className="text-[15px] leading-[1.5] text-ink-600 mt-1.5">
-              Estimated people affected, and each country’s share of the EU total
+      {/* Header, with the definition the rest of the page depends on */}
+      <section className="pt-16 lg:pt-20 pb-16">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-12 lg:gap-16 items-center">
+          <div>
+            <h1 className="font-display font-black text-[clamp(36px,4.6vw,60px)] leading-[1.05] tracking-[-.02em] text-ink">
+              Housing costs overburden {millions(EU_AFFECTED_TOTAL, 0).replace(' ', '\u00a0')} people in the EU
+            </h1>
+            <p className="text-[19px] leading-[1.6] text-ink-600 max-w-[540px] mt-6">
+              That was about {EU_OVERBURDEN_RATE}% of people in {DATA_YEAR}. The rate differs widely
+              from one country to the next.
             </p>
-            <ul className="flex flex-col gap-[15px] mt-6">
-              {[...top, other].map((c) => (
-                <li key={c.name}>
-                  <div className="flex items-baseline gap-3 text-[15px]">
-                    <span className="font-semibold text-ink-700 flex-1">{c.name}</span>
-                    <span className="font-semibold text-ink tabular-nums">{fmt(c.value)}</span>
-                    <span className="text-[13px] text-ink-600 w-11 text-right tabular-nums">{c.share.toFixed(1)}%</span>
-                  </div>
-                  <div aria-hidden="true" className="h-2.5 rounded-full bg-ink-100 mt-1.5 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${c === other ? 'bg-ink-300' : 'bg-teal'}`}
-                      style={{ width: `${c.width}%` }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="text-xs leading-[1.6] text-ink-600 mt-[22px] border-t border-ink-100 pt-3.5">
-              Sources:{' '}
-              <a href={SOURCES.eurostatOverburden.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-700">
-                {SOURCES.eurostatOverburden.label}
-              </a>{' '}
-              ×{' '}
-              <a href={SOURCES.eurostatPopulation.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-700">
-                {SOURCES.eurostatPopulation.label}
-              </a>
-              . Counts are approximate (published rate × total resident population), not official
-              survey headcounts: EU-SILC covers people in private households, while the population
-              series also includes other residents. Rates are rounded to one decimal place.
-              Costs include utilities, not rent alone. The 40% test uses costs and income net of
-              housing allowances (<a href={SOURCES.definition.url} target="_blank" rel="noopener noreferrer" className="underline">Eurostat definition</a>).
-              Verified {DATA_CHECKED_ON}. {DATA_QUALITY_NOTE} *Denmark has a break in the rate series.
+          </div>
+          <div className="bg-mint rounded-[28px] p-7 sm:p-9">
+            <h2 className="font-sans text-lg font-bold text-ink">What “overburdened” means</h2>
+            <p className="text-base leading-[1.6] text-ink-700 mt-2">
+              More than 40% of a household’s disposable income goes to housing, including energy.
+              Housing allowances are taken into account.
+            </p>
+            <div aria-hidden="true" className="mt-6">
+              <div className="flex h-14 overflow-hidden rounded-xl text-sm font-bold">
+                <div className="flex w-2/5 items-center bg-magenta px-3 text-white sm:px-4">Housing</div>
+                <div className="flex flex-1 items-center bg-white px-3 text-ink-700 sm:px-4">Everything else</div>
+              </div>
+              <div className="ml-[40%] mt-1 h-3 border-l-2 border-ink" />
+              <p className="ml-[40%] -translate-x-1/2 w-max text-sm font-bold text-ink">40% of income</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Transformation */}
-      <section className="pb-[100px]">
+      {/* All 27 countries */}
+      <section className="py-16 lg:py-20 bg-white border-y border-ink-200">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-12 lg:gap-16 items-start">
+          <div>
+            <h2 className={h2Class}>Every EU country compared</h2>
+            <p className="text-[17px] leading-[1.6] text-ink-600 mt-3">
+              Share of people overburdened by housing costs in {DATA_YEAR}, and our estimate of how
+              many people that is.
+            </p>
+            <table className="w-full mt-8 text-[15px]">
+              <thead className="text-left text-[13px] text-ink-600">
+                <tr>
+                  <th scope="col" className="pb-2 font-medium">Country</th>
+                  <th aria-hidden="true" className="hidden sm:table-cell" />
+                  <th scope="col" className="pb-2 pl-3 text-right font-medium">Rate</th>
+                  <th scope="col" className="pb-2 pl-3 text-right font-medium">People</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ name, rate, people: count, seriesBreak, isEu }) => (
+                  <tr key={name} className={isEu ? 'font-bold text-ink' : 'text-ink-700'}>
+                    <th scope="row" className="h-9 w-[1%] whitespace-nowrap pr-4 text-left font-[inherit]">
+                      {name}{seriesBreak ? '*' : ''}
+                    </th>
+                    <td aria-hidden="true" className="hidden h-9 sm:table-cell">
+                      <div className={`h-3.5 rounded-r-full ${isEu ? 'bg-ink' : rate > EU_OVERBURDEN_RATE ? 'bg-magenta' : 'bg-teal'}`} style={{ width: `${(rate / highestRate) * 100}%` }} />
+                    </td>
+                    <td className="h-9 w-[1%] whitespace-nowrap pl-4 text-right font-semibold tabular-nums">{rate.toFixed(1)}%</td>
+                    <td className="h-9 w-[1%] whitespace-nowrap pl-4 text-right tabular-nums">{people(count)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-sm leading-[1.6] text-ink-600 mt-4">
+              <span className="hidden sm:inline">Magenta bars are above the EU average. </span>
+              *Not directly comparable with earlier years, because the way the data is collected changed.
+            </p>
+          </div>
+          <dl className="grid gap-8 sm:grid-cols-3 lg:sticky lg:top-28 lg:grid-cols-1">
+            {findings.map(({ title, text }) => (
+              <div key={title} className="border-t-2 border-teal pt-4">
+                <dt className="text-lg font-bold text-ink">{title}</dt>
+                <dd className="text-base leading-[1.6] text-ink-700 mt-1.5">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Limits of the data */}
+      <section className="py-16 lg:py-20">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end mb-[34px]">
-            <div>
-              <div className="text-[13px] font-bold uppercase tracking-[.14em] text-teal-700">Illustrative housing concept</div>
-              <h2 className="font-display font-extrabold text-[clamp(28px,3.2vw,40px)] leading-[1.1] tracking-[-.01em] text-ink max-w-[430px] mt-4">
-                How shared housing could fit into a neighbourhood
-              </h2>
-            </div>
-            <p className="text-[17px] leading-[1.65] text-ink-700">
-              This illustration explores adding community-owned homes to an existing street.
-              It is not a before-and-after record of a Fair Squares project. Affordability
-              depends on each project’s legal terms and agreed duration; it is not guaranteed permanent.
+          <h2 className={h2Class}>What these numbers leave out</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-9">
+            {gaps.map(({ title, text }) => (
+              <li key={title}>
+                <h3 className="text-lg font-bold text-ink">{title}</h3>
+                <p className="text-base leading-[1.65] text-ink-700 mt-2">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 border-t border-ink-200 pt-6 max-w-[860px]">
+            <h3 className="text-base font-bold text-ink">Sources and method</h3>
+            <p className="text-sm leading-[1.7] text-ink-600 mt-2">
+              Rates: <a href={SOURCES.eurostatOverburden.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.eurostatOverburden.label}</a>.
+              {' '}Population: <a href={SOURCES.eurostatPopulation.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.eurostatPopulation.label}</a>.
+              {' '}Definition: <a href={SOURCES.definition.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.definition.label}</a>.
+              {' '}We estimate the number of people by multiplying each country’s rate by its total population.
+              These are not official headcounts, because the population figures also include people who do not
+              live in private households. The EU total is the sum of the country estimates.
+              {' '}Checked on {DATA_CHECKED_ON}. {DATA_QUALITY_NOTE}
             </p>
           </div>
-          <div className="bg-mint rounded-[28px] px-6 pt-[34px] pb-[38px] sm:px-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 mb-[18px]">
-              <div className="flex flex-col sm:flex-row gap-3.5 items-start">
-                <span className="flex-none text-[12px] font-bold uppercase tracking-[.1em] text-ink-600 bg-white border border-ink-200 rounded-full px-[13px] py-[7px]">
-                  Starting concept
-                </span>
-                <p className="text-[14.5px] font-medium leading-[1.5] text-ink-700 mt-[3px]">
-                  An imagined street with different housing tenures.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3.5 items-start">
-                <span className="flex-none text-[12px] font-bold uppercase tracking-[.1em] text-white bg-magenta rounded-full px-[13px] py-[7px]">
-                  Proposed concept
-                </span>
-                <p className="text-[14.5px] font-medium leading-[1.5] text-ink-700 mt-[3px]">
-                  Imagined community-owned homes in magenta, with a shared garden.
-                </p>
-              </div>
-            </div>
-            <Image
-              src="/images/transformation.jpg"
-              alt="Concept illustration, not a completed project: community-owned homes and shared green space in an existing neighbourhood"
-              width={1800}
-              height={816}
-              className="w-full h-auto block"
-              sizes="(max-width: 1120px) 100vw, 1040px"
-            />
+        </div>
+      </section>
+
+      {/* Next step */}
+      <section className="py-14 bg-mint">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="font-display font-extrabold text-[clamp(24px,2.6vw,34px)] leading-[1.15] tracking-[-.01em] text-ink">What we want to do about it</h2>
+            <p className="text-[17px] leading-[1.6] text-ink-700 max-w-[620px] mt-2">
+              See how a community-owned fund could help pay for homes with a capped return.
+            </p>
           </div>
+          <Link href="/how-it-works" className="inline-flex flex-none items-center gap-2 self-start rounded-full bg-teal-700 px-7 py-[15px] text-base font-bold text-white transition-colors hover:bg-teal-800 md:self-auto">
+            How it works <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
     </>

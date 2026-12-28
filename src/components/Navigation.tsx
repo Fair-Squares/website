@@ -7,11 +7,11 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Close, Menu } from '@/components/icons';
 
 const links = [
-  { href: '/', label: 'The model' },
+  { href: '/', label: 'Home' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/housing-stats', label: 'Housing data' },
-  { href: '/about', label: 'About' },
   { href: '/whitepaper', label: 'Whitepaper' },
+  { href: '/about', label: 'About' },
   { href: '/find-us', label: 'Contact' },
 ];
 
@@ -63,7 +63,7 @@ export function Navigation() {
       }`}
     >
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-[15px] flex items-center gap-8">
-        <Link href="/" className="flex min-h-11 items-center shrink-0" title="Fair Squares — home">
+        <Link href="/" className="flex min-h-11 items-center shrink-0" title="Fair Squares home">
           <Image
             src="/images/logo-charcoal.png"
             alt="Fair Squares"

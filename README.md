@@ -6,10 +6,10 @@ This is an informational, fully static site. The interactive prototype lives at 
 
 ## Pages
 
-- `/` — the model: hero, housing-crisis numbers, how it works, interactive impact calculator
-- `/how-it-works` — the five-step funding journey, process flowchart, and walkthrough video
+- `/` — introduction: the street drawing, the housing problem, the model in short, how to help
+- `/how-it-works` — the six steps, the rent calculator, the technology and what works today
 - `/housing-stats` — EU housing cost overburden data (Eurostat EU-SILC, sourced on-page)
-- `/about` — mission, team & advisors, milestones
+- `/about` — mission, team and history
 - `/whitepaper` — the full whitepaper with table of contents
 - `/find-us` — contact: email, LinkedIn, GitHub
 

@@ -7,8 +7,8 @@ const records = [
     className: 'bg-white border border-ink-200 text-ink',
   },
   {
-    title: 'Stays private to members',
-    items: ['Who put in how much', 'How each member voted', 'The documents used to verify them'],
+    title: 'Members keep private',
+    items: ['How much each member put in', 'How each member voted', 'The documents used to verify members'],
     className: 'bg-ink border border-ink text-white',
   },
 ]
@@ -22,9 +22,9 @@ export function OpenRecords() {
             Open books. Private lives.
           </h2>
           <p className="text-lg leading-relaxed text-ink-600 mt-4">
-            Decentralised technology can keep the fund’s records on a shared network
-            instead of on our computers alone. Everyone can check the fund, while
-            cryptography keeps personal details out of view.
+            Decentralised technology keeps the fund’s records on a shared network, not only on
+            our computers. Anyone can check the fund, while cryptography keeps personal details
+            private.
           </p>
           <Link href="/how-it-works#technology" className="inline-block mt-5 font-semibold text-teal-700 underline underline-offset-4">
             What the technology can and cannot do
