@@ -63,7 +63,7 @@ const steps = [
   },
   {
     title: 'Rent supports the homes and the fund',
-    text: 'Rent has to cover running costs and repairs, and a pilot must agree how. Members share the rental income, with a target return of around 3% a year. They can take it out or put it back into the fund.',
+    text: 'Rent has to cover running costs and repairs, and a pilot must agree how. Members share the rental income, up to a capped return. They can take it out or put it back into the fund.',
     image: { src: '/images/illustrations/housing-fund.png', alt: 'Coins dropping into a money box shaped like a house', width: 707, height: 1095 },
   },
 ]

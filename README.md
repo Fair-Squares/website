@@ -1,6 +1,6 @@
 # Fair Squares Website
 
-The official website for [Fair Squares](https://fair-squares.nl) — a community-owned affordable-housing fund in development. It aims for a capped rental return of around 3%, with members deciding which homes to fund.
+The official website for [Fair Squares](https://fair-squares.nl) — a community-owned affordable-housing fund in development. It aims for a low, capped rental return, with members deciding which homes to fund.
 
 This is an informational, fully static site. The interactive prototype lives at [proto.fair-squares.nl](https://proto.fair-squares.nl/).
 

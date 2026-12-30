@@ -24,8 +24,8 @@ export function HomeHero() {
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-ink-600 max-w-[480px] mt-7">
-            We aim for a rental return capped at around 3% a year. This is a design goal, not a
-            guarantee. Rents need to be set locally, around what residents can afford.
+            Members would accept a lower return, so that rents can stay affordable. No return is
+            guaranteed, and rents need to be set locally, around what residents can afford.
           </p>
         </div>
         <div className="xl:-mr-16"><StreetCompare /></div>

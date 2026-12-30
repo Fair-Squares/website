@@ -11,7 +11,7 @@ const principles = [
   {
     image: { src: '/images/illustrations/housing-fund.png', width: 707, height: 1095 },
     title: 'Cap the return',
-    text: 'The plan is to cap members’ rental return at around 3% a year. That way, rent can follow the cost of the home instead of the market.',
+    text: 'The plan is to keep members’ rental return low and capped. That way, rent can follow the cost of the home instead of the market.',
   },
   {
     image: { src: '/images/illustrations/governance-table.png', width: 1898, height: 1428 },
