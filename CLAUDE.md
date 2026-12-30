@@ -51,7 +51,7 @@ The visual design follows the Fair Squares design system (teal `#39A6A3`, magent
 https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?format=JSON&lang=EN&sinceTimePeriod=<year>
 ```
 
-(select `rskpovth=TOTAL, age=TOTAL, sex=T`; check the `status` field for break-in-series flags — Denmark, Luxembourg and Slovakia 2025 have one). Populations: dataset `tps00001`. Eurostat revises published years (Denmark 2025 went from 23.4% to 14.7% in December 2026), so recheck before events. Update `housingData.ts` and the snapshot in `data/` together; the tests compare them.
+(select `rskpovth=TOTAL, age=TOTAL, sex=T`; check the `status` field for break-in-series flags — Denmark, Luxembourg and Slovakia 2025 have one). Populations: dataset `tps00001`. Eurostat revises published years (Denmark 2025 went from 23.4% to 14.7% in December 2026), so recheck before events. The EU comparisons under "Who is hit hardest" on `/housing-stats` come from `ilc_mded01`, `ilc_lvho07d` and `prc_hpi_a`; their exact queries are in the second snapshot. Update `housingData.ts` and the snapshots in `data/` together; the tests compare them.
 
 ### Assets
 
