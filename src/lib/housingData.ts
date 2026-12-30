@@ -7,6 +7,8 @@
 // - Overburden rates: Eurostat, EU-SILC 2025, dataset ilc_lvho07a
 //   (share of total population, verified 28 December 2026)
 // - Population on 1 Jan 2025: Eurostat, dataset tps00001
+// - Income, area and house price comparisons: datasets ilc_mded01, ilc_lvho07d
+//   and prc_hpi_a (verified 30 December 2026)
 
 export const DATA_YEAR = 2025
 export const DATA_CHECKED_ON = '28 December 2026'
@@ -24,6 +26,18 @@ export const SOURCES = {
   eurostatPopulation: {
     label: 'Eurostat, population on 1 Jan 2025 (tps00001)',
     url: 'https://ec.europa.eu/eurostat/databrowser/product/view/tps00001',
+  },
+  eurostatCostShare: {
+    label: 'Eurostat, housing costs as a share of income (ilc_mded01)',
+    url: 'https://ec.europa.eu/eurostat/databrowser/product/view/ilc_mded01',
+  },
+  eurostatByArea: {
+    label: 'Eurostat, overburden rate by type of area (ilc_lvho07d)',
+    url: 'https://ec.europa.eu/eurostat/databrowser/product/view/ilc_lvho07d',
+  },
+  eurostatHousePrices: {
+    label: 'Eurostat, house price index (prc_hpi_a)',
+    url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hpi_a',
   },
 } as const
 
@@ -82,3 +96,23 @@ export function affectedPeople(c: CountryHousingStat): number {
 
 /** Total people affected across the EU-27, derived from country-level data */
 export const EU_AFFECTED_TOTAL = EU_HOUSING.reduce((acc, c) => acc + affectedPeople(c), 0)
+
+/** When the EU comparisons below were last checked against Eurostat */
+export const COMPARISONS_CHECKED_ON = '30 December 2026'
+
+/**
+ * Housing costs as a share of disposable household income, EU-27, 2025 (ilc_mded01).
+ * "Low income" is below 60% of the national median income; "everyone else" is at or above it.
+ */
+export const EU_COST_SHARE = { everyone: 18.9, lowIncome: 36.3, everyoneElse: 15.5 }
+
+/** Overburden rate by type of area, % of people, EU-27, 2025 (ilc_lvho07d) */
+export const EU_OVERBURDEN_BY_AREA = { cities: 9.5, townsAndSuburbs: 7.0, ruralAreas: 5.4 }
+
+/** House price index, annual average, 2015 = 100, EU-27, not adjusted for inflation (prc_hpi_a) */
+export const EU_HOUSE_PRICE_INDEX = { 2010: 100.26, 2015: 100, 2025: 161.89 }
+
+/** What a home that cost `price` in 2010 cost on average in a later year */
+export function priceSince2010(price: number, year: keyof typeof EU_HOUSE_PRICE_INDEX): number {
+  return (price * EU_HOUSE_PRICE_INDEX[year]) / EU_HOUSE_PRICE_INDEX[2010]
+}

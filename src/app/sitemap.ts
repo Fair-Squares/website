@@ -6,7 +6,7 @@ const BASE_URL = 'https://fair-squares.nl'
 const pages = [
   { path: '', lastModified: '2026-12-30' },
   { path: '/how-it-works', lastModified: '2026-12-30' },
-  { path: '/housing-stats', lastModified: '2026-12-28' },
+  { path: '/housing-stats', lastModified: '2026-12-30' },
   { path: '/whitepaper', lastModified: '2026-12-28' },
   { path: '/about', lastModified: '2026-12-28' },
   { path: '/find-us', lastModified: '2026-12-28' },

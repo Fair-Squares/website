@@ -9,7 +9,7 @@ This is the informational website at https://fair-squares.nl. The demo at https:
 - [Home](https://fair-squares.nl/): What Fair Squares proposes, the scale of the housing cost problem and how partners can help shape a pilot.
 - [How it works](https://fair-squares.nl/how-it-works): The six steps from members’ money to rent, a calculator, what the technology can and cannot do, and what works today.
 - [About](https://fair-squares.nl/about): Our mission, what an affordable home needs, the team and the project history.
-- [Housing data](https://fair-squares.nl/housing-stats): Eurostat EU-SILC 2025 housing cost overburden rates for all 27 EU countries, with estimated numbers of people, sources and method.
+- [Housing data](https://fair-squares.nl/housing-stats): Eurostat EU-SILC 2025 housing cost overburden rates for all 27 EU countries, with estimated numbers of people, EU comparisons by income and type of area, house prices since 2010, sources and method.
 - [Whitepaper](https://fair-squares.nl/whitepaper): The housing problem, proposed fund, household affordability, operating budgets, tenancy rights, governance, technology, privacy, risk and local pilot criteria, with citations for specific policy findings.
 - [Contact](https://fair-squares.nl/find-us): What to tell the team about homes, local needs or membership, via hello@fair-squares.nl.
 

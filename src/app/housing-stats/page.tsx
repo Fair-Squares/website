@@ -5,12 +5,16 @@ import { ArrowRight } from '@/components/icons'
 import { JsonLd, ORGANIZATION_ID, SITE_URL } from '@/components/JsonLd'
 import {
   affectedPeople,
+  COMPARISONS_CHECKED_ON,
   DATA_YEAR,
   DATA_CHECKED_ON,
   DATA_QUALITY_NOTE,
   EU_AFFECTED_TOTAL,
+  EU_COST_SHARE,
   EU_HOUSING,
+  EU_OVERBURDEN_BY_AREA,
   EU_OVERBURDEN_RATE,
+  priceSince2010,
   SOURCES,
 } from '@/lib/housingData'
 
@@ -73,6 +77,42 @@ const findings = [
   {
     title: 'Above the average',
     text: `${aboveAverage} of the 27 countries have a rate above the EU average of ${EU_OVERBURDEN_RATE}%.`,
+  },
+]
+
+const euros = (amount: number) => `€${(Math.round(amount / 1000) * 1000).toLocaleString('en-GB')}`
+const examplePrice = 100_000
+
+const comparisons = [
+  {
+    title: 'People on low incomes',
+    text: `Housing takes ${Math.round(EU_COST_SHARE.everyone)}% of household income on average. For people on low incomes it takes ${Math.round(EU_COST_SHARE.lowIncome)}%.`,
+    measure: 'Share of income spent on housing',
+    bars: [
+      { label: 'Low incomes', value: EU_COST_SHARE.lowIncome, shown: `${Math.round(EU_COST_SHARE.lowIncome)}%` },
+      { label: 'Average', value: EU_COST_SHARE.everyone, shown: `${Math.round(EU_COST_SHARE.everyone)}%` },
+      { label: 'Everyone else', value: EU_COST_SHARE.everyoneElse, shown: `${Math.round(EU_COST_SHARE.everyoneElse)}%` },
+    ],
+  },
+  {
+    title: 'People in cities',
+    text: 'In cities, housing costs overburden a larger share of people than in towns or in the countryside.',
+    measure: 'Share of people overburdened',
+    bars: [
+      { label: 'Cities', value: EU_OVERBURDEN_BY_AREA.cities, shown: `${EU_OVERBURDEN_BY_AREA.cities.toFixed(1)}%` },
+      { label: 'Towns and suburbs', value: EU_OVERBURDEN_BY_AREA.townsAndSuburbs, shown: `${EU_OVERBURDEN_BY_AREA.townsAndSuburbs.toFixed(1)}%` },
+      { label: 'Countryside', value: EU_OVERBURDEN_BY_AREA.ruralAreas, shown: `${EU_OVERBURDEN_BY_AREA.ruralAreas.toFixed(1)}%` },
+    ],
+  },
+  {
+    title: 'People who want to buy',
+    text: `House prices rose ${Math.round(priceSince2010(100, 2025) - 100)}% between 2010 and 2025, almost all of it after 2015.`,
+    measure: `A home that cost ${euros(examplePrice)} in 2010`,
+    bars: ([2025, 2015, 2010] as const).map((year) => ({
+      label: String(year),
+      value: priceSince2010(examplePrice, year),
+      shown: euros(priceSince2010(examplePrice, year)),
+    })),
   },
 ]
 
@@ -181,8 +221,37 @@ export default function HousingStatsPage() {
         </div>
       </section>
 
-      {/* Limits of the data */}
+      {/* EU averages that show who carries the most */}
       <section className="py-16 lg:py-20">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <h2 className={h2Class}>Who is hit hardest</h2>
+          <p className="text-[17px] leading-[1.6] text-ink-600 mt-3">
+            Averages for the whole EU. The first two are for {DATA_YEAR}.
+          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-12 mt-9">
+            {comparisons.map(({ title, text, measure, bars }) => (
+              <li key={title} className="flex flex-col">
+                <h3 className="text-lg font-bold text-ink">{title}</h3>
+                <p className="text-base leading-[1.65] text-ink-700 mt-2 mb-6">{text}</p>
+                <p className="text-sm leading-[1.5] text-ink-600 mt-auto">{measure}</p>
+                <ul className="mt-3 grid gap-3">
+                  {bars.map(({ label, value, shown }, index) => (
+                    <li key={label} className="text-[15px] text-ink-700">
+                      <p className="flex justify-between gap-4">
+                        <span>{label}</span> <span className="font-semibold tabular-nums">{shown}</span>
+                      </p>
+                      <div aria-hidden="true" className={`mt-1 h-3.5 rounded-r-full ${index === 0 ? 'bg-magenta' : 'bg-teal'}`} style={{ width: `${(value / bars[0].value) * 100}%` }} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Limits of the data */}
+      <section className="py-16 lg:py-20 bg-white border-y border-ink-200">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <h2 className={h2Class}>What these numbers leave out</h2>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-9">
@@ -203,6 +272,13 @@ export default function HousingStatsPage() {
               These are not official headcounts, because the population figures also include people who do not
               live in private households. The EU total is the sum of the country estimates.
               {' '}Checked on {DATA_CHECKED_ON}. {DATA_QUALITY_NOTE}
+            </p>
+            <p className="text-sm leading-[1.7] text-ink-600 mt-3">
+              Who is hit hardest: <a href={SOURCES.eurostatCostShare.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.eurostatCostShare.label}</a>;
+              {' '}<a href={SOURCES.eurostatByArea.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.eurostatByArea.label}</a>;
+              {' '}<a href={SOURCES.eurostatHousePrices.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{SOURCES.eurostatHousePrices.label}</a>.
+              {' '}A low income is below 60% of the national median. House prices are not adjusted for inflation.
+              Checked on {COMPARISONS_CHECKED_ON}.
             </p>
           </div>
         </div>
