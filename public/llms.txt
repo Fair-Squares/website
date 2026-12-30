@@ -1,6 +1,6 @@
 # Fair Squares
 
-> Fair Squares is developing a community-owned fund that helps pay for affordable homes, with shared decisions and a capped return. The aim is a rental return capped at around 3% a year. This is a design goal, not a guarantee.
+> Fair Squares is developing a community-owned fund that helps pay for affordable homes, with shared decisions and a capped return. Members would accept a lower return, so that rents can stay affordable. No return is guaranteed.
 
 This is the informational website at https://fair-squares.nl. The demo at https://proto.fair-squares.nl uses no real money. The fund is not open yet and no homes have been delivered. Fair Squares is based in the Netherlands and is looking for partners for a first local pilot. Holding shares in the fund is not direct ownership of a particular home. Resident participation, tenancy terms and real-world legal and management arrangements need to be defined with local pilot partners.
 
@@ -15,7 +15,7 @@ This is the informational website at https://fair-squares.nl. The demo at https:
 
 ## Resources
 
-- [Prototype demo](https://proto.fair-squares.nl/): No real funds; server-managed test accounts. The calculator on the How it works page uses user-entered acquisition cost and comparison rent, not market city data. Gross rent follows the prototype’s cost-based 3% rule with whole-euro monthly flooring; unused cash earns no rental income. Rents above the comparison are shown as such.
+- [Prototype demo](https://proto.fair-squares.nl/): No real funds; server-managed test accounts. The calculator on the How it works page uses amounts the reader enters for purchase cost, rent and a comparison rent, not market city data. It shows gross rent before costs; unused cash earns no rental income. Rents above the comparison are shown as such.
 - [Prototype source code](https://github.com/Fair-Squares/prototype-noir): MIT-licensed prototype. It uses decentralised technology with public fund totals and private member records; the model does not depend on one network. It records deposits and withdrawals with demo funds; it does not collect or pay out real euros, set aside money for upkeep, or cover tenancy and land arrangements.
 - [GitHub organisation](https://github.com/Fair-Squares): All public repositories.
 - Contact: hello@fair-squares.nl

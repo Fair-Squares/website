@@ -1,9 +1,8 @@
-/** Illustrative acquisition scenario, using the prototype's whole-euro rent rule. */
-export const TARGET_RETURN_BPS = 300
-
+/** Illustrative purchase scenario. Every amount comes from the reader; no return is assumed. */
 export interface HousingScenarioInput {
   pooledFunding: number
   acquisitionCost: number
+  monthlyRent: number
   comparisonMonthlyRent: number
 }
 
@@ -13,19 +12,12 @@ export function calculateHousingScenario(input: HousingScenarioInput) {
       throw new Error(`${name} must be a positive whole-euro amount.`)
     }
   }
-  const { pooledFunding, acquisitionCost, comparisonMonthlyRent } = input
+  const { pooledFunding, acquisitionCost, monthlyRent, comparisonMonthlyRent } = input
   const homes = Math.floor(pooledFunding / acquisitionCost)
   const deployedCapital = homes * acquisitionCost
   const unusedCapital = pooledFunding - deployedCapital
-  // HousingFund.get_expected_annual_rent / get_expected_monthly_rent:
-  // integer arithmetic, floor annual rent first, then floor monthly rent.
-  const annualRentTarget = Number(BigInt(acquisitionCost) * BigInt(TARGET_RETURN_BPS) / BigInt(10_000))
-  const monthlyRent = Math.floor(annualRentTarget / 12)
-  const annualGrossRent = homes * monthlyRent * 12
+  const annualRentPerHome = monthlyRent * 12
+  const annualGrossRent = homes * annualRentPerHome
   const monthlySavingPerHome = comparisonMonthlyRent - monthlyRent
-  const rentReductionPct = (monthlySavingPerHome / comparisonMonthlyRent) * 100
-  return {
-    homes, deployedCapital, unusedCapital, annualRentTarget, monthlyRent,
-    annualGrossRent, monthlySavingPerHome, rentReductionPct,
-  }
+  return { homes, deployedCapital, unusedCapital, annualRentPerHome, annualGrossRent, monthlySavingPerHome }
 }
